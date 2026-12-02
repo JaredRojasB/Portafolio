@@ -10,7 +10,7 @@
   /* ---------- Sites (fictional) ---------- */
   var SITES = {
     office: {
-      name: 'Northwind Studio — Level 3',
+      name: 'Northwind Studio, Level 3',
       meta: 'Workplace · 32 bookable spaces · open 8:00–20:00',
       open: 8 * 60, close: 20 * 60, maxMin: 240,
       types: { desk: 'Desk', booth: 'Focus booth', room: 'Meeting room', lounge: 'Lounge' },
@@ -23,7 +23,7 @@
       spaces: []
     },
     home: {
-      name: 'Alameda Residences — Amenities',
+      name: 'Alameda Residences, Amenities',
       meta: 'Residence · 9 shared amenities · open 7:00–22:00',
       open: 7 * 60, close: 22 * 60, maxMin: 120,
       types: { gym: 'Gym', terrace: 'Terrace', grill: 'Grill', laundry: 'Laundry', cowork: 'Co‑work', party: 'Event room' },
@@ -86,7 +86,7 @@
       'd.name': 'Your name', 'd.note': 'Note (optional)', 'd.book': 'Book',
       'w.title': 'This week at a glance', 'w.hint': 'Bars show how much of each day is booked. Click a cell to open it on the plan.',
       'i.type': 'Utilization by space type', 'i.hours': 'Busiest hours this week', 'i.top': 'Most booked spaces',
-      'p.kicker': 'Check‑in pass', 'p.note': 'Demo pass — the pattern is decorative, not a scannable code.',
+      'p.kicker': 'Check‑in pass', 'p.note': 'Demo pass. The pattern is decorative, not a scannable code.',
       office: 'Workplace', home: 'Residence',
       'meta.office': 'Workplace · 32 bookable spaces · open 8:00–20:00', 'meta.home': 'Residence · 9 shared amenities · open 7:00–22:00',
       today: 'Today', person: 'person', people: 'people', upTo: 'Up to {n}', max: '· max {d}',
@@ -112,7 +112,7 @@
       'd.name': 'Tu nombre', 'd.note': 'Nota (opcional)', 'd.book': 'Reservar',
       'w.title': 'La semana de un vistazo', 'w.hint': 'Las barras muestran qué tanto de cada día está reservado. Haz clic en una celda para abrirla en el plano.',
       'i.type': 'Uso por tipo de espacio', 'i.hours': 'Horas más ocupadas de la semana', 'i.top': 'Espacios más reservados',
-      'p.kicker': 'Pase de check‑in', 'p.note': 'Pase de demostración — el patrón es decorativo, no es un código escaneable.',
+      'p.kicker': 'Pase de check‑in', 'p.note': 'Pase de demostración. El patrón es decorativo, no es un código escaneable.',
       office: 'Oficina', home: 'Residencial',
       'meta.office': 'Oficina · 32 espacios reservables · abierto 8:00–20:00', 'meta.home': 'Residencial · 9 amenidades compartidas · abierto 7:00–22:00',
       today: 'Hoy', person: 'persona', people: 'personas', upTo: 'Hasta {n}', max: '· máx. {d}',
@@ -284,7 +284,7 @@
 
   /* ---------- Rendering: header ---------- */
   function renderHeader() {
-    $('siteName').textContent = LANG === 'es' ? (state.mode === 'office' ? 'Northwind Studio — Piso 3' : 'Residencial Alameda — Amenidades') : site().name;
+    $('siteName').textContent = LANG === 'es' ? (state.mode === 'office' ? 'Northwind Studio, Piso 3' : 'Residencial Alameda, Amenidades') : site().name;
     $('siteMeta').textContent = T('meta.' + state.mode);
     document.querySelectorAll('#modeSeg button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-mode') === state.mode); });
     document.querySelectorAll('#tabs button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-view') === state.view); });
@@ -329,18 +329,54 @@
   }
 
   /* ---------- Plan ---------- */
+  var planDrawn = false;
   function renderPlan() {
     var p = $('plan'); clear(p);
-    p.appendChild(svg('rect', { x: 10, y: 10, width: 980, height: 600, rx: 18, class: 'floor' }));
-    site().rooms.forEach(function (r) {
-      p.appendChild(svg('rect', { x: r.x, y: r.y, width: r.w, height: r.h, rx: 14, class: 'zone' }));
-      var t = svg('text', { x: r.x + 14, y: r.y + 24, class: 'zone-label' }); t.textContent = zoneName(r.label); p.appendChild(t);
+    var intro = !planDrawn; planDrawn = true;
+    p.setAttribute('viewBox', '-20 -56 1040 736');
+    /* hatch patterns for booking status */
+    var defs = svg('defs', {});
+    [['h-part', 9, 'hatch-part'], ['h-full', 4.5, 'hatch-full']].forEach(function (h) {
+      var pt = svg('pattern', { id: h[0], width: h[1], height: h[1], patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' });
+      pt.appendChild(svg('rect', { width: h[1], height: h[1], class: h[2] + '-bg' }));
+      pt.appendChild(svg('line', { x1: 0, y1: 0, x2: 0, y2: h[1], class: h[2] }));
+      defs.appendChild(pt);
     });
+    p.appendChild(defs);
+    /* outer walls, drawn once on entry */
+    p.appendChild(svg('rect', { x: 10, y: 10, width: 980, height: 600, class: 'floor' }));
+    p.appendChild(svg('rect', { x: 10, y: 10, width: 980, height: 600, pathLength: 1, class: 'wall' + (intro ? ' draw' : '') }));
+    /* dimension line */
+    var dim = svg('g', { class: 'dim' + (intro ? ' late' : '') });
+    dim.appendChild(svg('line', { x1: 10, y1: -26, x2: 990, y2: -26 }));
+    [10, 990].forEach(function (x) {
+      dim.appendChild(svg('line', { x1: x, y1: -36, x2: x, y2: -4 }));
+      dim.appendChild(svg('line', { x1: x - 6, y1: -20, x2: x + 6, y2: -32 }));
+    });
+    var dl = svg('text', { x: 500, y: -34, 'text-anchor': 'middle', class: 'dim-label' });
+    dl.textContent = state.mode === 'office' ? '24.50 m' : '31.20 m';
+    dim.appendChild(dl);
+    p.appendChild(dim);
+    /* zones as traced outlines */
+    site().rooms.forEach(function (r) {
+      p.appendChild(svg('rect', { x: r.x, y: r.y, width: r.w, height: r.h, class: 'zone' + (intro ? ' late' : '') }));
+      var t = svg('text', { x: r.x + 12, y: r.y + 22, class: 'zone-label' + (intro ? ' late' : '') }); t.textContent = zoneName(r.label).toUpperCase(); p.appendChild(t);
+    });
+    /* title block */
+    var tb = svg('g', { class: 'tblock' + (intro ? ' late' : '') });
+    tb.appendChild(svg('line', { x1: 10, y1: 628, x2: 990, y2: 628 }));
+    tb.appendChild(svg('line', { x1: 10, y1: 672, x2: 990, y2: 672 }));
+    [600, 820].forEach(function (x) { tb.appendChild(svg('line', { x1: x, y1: 628, x2: x, y2: 672 })); });
+    var t1 = svg('text', { x: 14, y: 656, class: 'tb-main' }); t1.textContent = 'SPACIO  /  ' + $('siteName').textContent.toUpperCase();
+    var t2 = svg('text', { x: 612, y: 656, class: 'tb-sub' }); t2.textContent = (LANG === 'es' ? 'ESC 1:100  ·  ' : 'SCALE 1:100  ·  ') + state.date;
+    var t3 = svg('text', { x: 832, y: 656, class: 'tb-sub' }); t3.textContent = (LANG === 'es' ? 'HOJA ' : 'SHEET ') + (state.mode === 'office' ? 'A-03' : 'R-01');
+    [t1, t2, t3].forEach(function (x) { tb.appendChild(x); });
+    p.appendChild(tb);
     site().spaces.forEach(function (sp) {
       var st = status(sp, state.date), ok = passesFilter(sp);
-      var g = svg('g', { class: 'sp ' + st + (ok ? '' : ' dim') + (state.selected === sp.id ? ' sel' : ''), tabindex: ok ? '0' : '-1', role: 'button' });
+      var g = svg('g', { class: 'sp ' + st + (ok ? '' : ' dim') + (state.selected === sp.id ? ' sel' : '') + (intro ? ' late' : ''), tabindex: ok ? '0' : '-1', role: 'button' });
       g.setAttribute('aria-label', spName(sp) + ', ' + (st === 'free' ? T('available') : st === 'part' ? T('partly') : T('fully')));
-      g.appendChild(svg('rect', { x: sp.x, y: sp.y, width: sp.w, height: sp.h, rx: sp.type === 'desk' || sp.type === 'booth' ? 10 : 12 }));
+      g.appendChild(svg('rect', { x: sp.x, y: sp.y, width: sp.w, height: sp.h, rx: 2 }));
       var small = sp.w < 90;
       var t = svg('text', { x: sp.x + sp.w / 2, y: sp.y + sp.h / 2 + (small ? 4 : -2), 'text-anchor': 'middle', class: 'sp-name' + (small ? ' sm' : '') });
       t.textContent = small ? sp.name.replace(/^(Desk|Booth) /, '') : spName(sp); g.appendChild(t);
@@ -570,7 +606,7 @@
 
   document.querySelectorAll('#modeSeg button').forEach(function (b) {
     b.addEventListener('click', function () {
-      state.mode = b.getAttribute('data-mode'); state.selected = null; state.selStart = state.selEnd = null;
+      state.mode = b.getAttribute('data-mode'); planDrawn = false; state.selected = null; state.selStart = state.selEnd = null;
       state.typeOff = {}; state.amen = {}; state.cap = 1; renderAll();
     });
   });
@@ -608,7 +644,7 @@
     steps: [
       { target: null,
         title: { en: 'Welcome to Spacio', es: 'Bienvenido a Spacio' },
-        body: { en: 'Spacio lets people book desks, meeting rooms and shared amenities. This is a demo with fictional data — feel free to try everything.', es: 'Spacio permite reservar escritorios, salas de juntas y amenidades compartidas. Es una demo con datos ficticios: prueba todo con confianza.' } },
+        body: { en: 'Spacio lets people book desks, meeting rooms and shared amenities. This is a demo with fictional data, so feel free to try everything.', es: 'Spacio permite reservar escritorios, salas de juntas y amenidades compartidas. Es una demo con datos ficticios: prueba todo con confianza.' } },
       { target: '#modeSeg', before: goPlan,
         title: { en: 'Office or residence', es: 'Oficina o residencial' },
         body: { en: 'Switch between a corporate office and a residential building. Same system, two very different spaces.', es: 'Cambia entre una oficina corporativa y un edificio residencial. El mismo sistema para dos tipos de espacio muy distintos.' } },
@@ -620,7 +656,7 @@
         body: { en: 'Filter by type, capacity or equipment. Spaces that do not match fade out on the plan.', es: 'Filtra por tipo, capacidad o equipamiento. Los espacios que no coinciden se atenúan en el plano.' } },
       { target: '#planWrap', before: goPlan,
         title: { en: 'Read the floor plan', es: 'Lee el plano' },
-        body: { en: 'White is free, yellow is partly booked and gray is full. Click any space to open it.', es: 'Blanco es libre, amarillo está parcialmente reservado y gris está lleno. Haz clic en cualquier espacio para abrirlo.' } },
+        body: { en: 'Outlined spaces are free, light hatching means partly booked and dense hatching means full. Click any space to open it.', es: 'Los espacios solo con contorno están libres, el rayado ligero indica reserva parcial y el rayado denso, lleno. Haz clic en cualquier espacio para abrirlo.' } },
       { target: '#detail', before: goPlan,
         title: { en: 'Book in three clicks', es: 'Reserva en tres clics' },
         body: { en: 'Choose a start time, then an end time, type your name and press Book. Overlaps and over‑long bookings are blocked automatically.', es: 'Elige hora de inicio y de fin, escribe tu nombre y presiona Reservar. Los empalmes y las reservas demasiado largas se bloquean solos.' } },

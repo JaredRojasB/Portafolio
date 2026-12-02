@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Spacio — Space booking demo</title>
+<title>Spacio · Space booking demo</title>
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="stylesheet" href="../assets/demo-kit.css">
 <link rel="stylesheet" href="style.css">
@@ -15,7 +15,7 @@
 <header class="top">
   <div class="top-left">
     <a class="dk-back" href="../#work" id="backBtn" data-i18n="back">Portfolio</a>
-    <span class="logo"><span class="logo-mark">S</span>Spacio</span>
+    <span class="logo"><span class="logo-mark" aria-hidden="true"></span>Spacio</span>
     <span class="badge" data-i18n="badge">Demo · fictional data</span>
   </div>
   <div class="seg" id="modeSeg" role="group" aria-label="Site type">
@@ -50,7 +50,7 @@
 <main>
   <section class="view on" id="view-plan">
     <aside class="panel filters" id="filtersPanel">
-      <h3 data-i18n="f.title">Filter</h3>
+      <h2 data-i18n="f.title">Filter</h2>
       <div id="typeFilters" class="chips"></div>
       <label class="field"><span data-i18n="f.cap">Minimum capacity</span>
         <select id="capFilter">
@@ -102,7 +102,7 @@
   <section class="view" id="view-week">
     <div class="panel wide">
       <div class="row-between">
-        <h3 data-i18n="w.title">This week at a glance</h3>
+        <h2 data-i18n="w.title">This week at a glance</h2>
         <span class="muted small" data-i18n="w.hint">Bars show how much of each day is booked. Click a cell to open it on the plan.</span>
       </div>
       <div class="week-grid" id="weekGrid"></div>
@@ -113,17 +113,17 @@
     <div class="kpis" id="kpis"></div>
     <div class="two">
       <div class="panel">
-        <h3 data-i18n="i.type">Utilization by space type</h3>
+        <h2 data-i18n="i.type">Utilization by space type</h2>
         <div id="byType" class="bars"></div>
       </div>
       <div class="panel">
-        <h3 data-i18n="i.hours">Busiest hours this week</h3>
+        <h2 data-i18n="i.hours">Busiest hours this week</h2>
         <div id="byHour" class="hist"></div>
         <div class="hist-axis" id="byHourAxis"></div>
       </div>
     </div>
     <div class="panel">
-      <h3 data-i18n="i.top">Most booked spaces</h3>
+      <h2 data-i18n="i.top">Most booked spaces</h2>
       <div id="topSpaces" class="bars"></div>
     </div>
   </section>
