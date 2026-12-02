@@ -12,6 +12,7 @@ window.PORTFOLIO_ES = {
   'hero.lede': 'IT Operations & Systems Solutions Engineer en DEIOT, en Guadalajara. Opero infraestructura en la nube y local, implemento Odoo ERP y CRM, y desarrollo herramientas web que la gente sí disfruta usar.',
   'hero.view': 'Ver proyectos',
   'hero.mail': 'Escríbeme',
+  'hero.status': 'Aceptando proyectos y clientes nuevos',
   'spec.now': 'Hoy',
   'spec.nowv': 'DEIOT, desde 2023',
   'spec.stack': 'Herramientas diarias',
