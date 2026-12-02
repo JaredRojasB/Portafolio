@@ -31,7 +31,7 @@
       tAdded: 'Asset registered', tSaved: 'Changes saved', tDeleted: 'Asset deleted', tDone: 'Done', tReset: 'Demo data restored', tCsv: 'CSV downloaded',
       confirmDelete: 'Delete this asset? This only affects the demo data in your browser.',
       eName: 'Please enter a name.', eDates: 'Warranty must end after the purchase date.', eCost: 'Enter a valid value.',
-      newTitle: 'New asset', editTitle: 'Edit asset', assets: '{n} assets', total: 'Total value',
+      newTitle: 'New asset', editTitle: 'Edit asset', assets: '{n} assets', asset1: '1 asset', total: 'Total value',
       csvHead: ['Tag', 'Name', 'Category', 'Brand/model', 'Serial', 'Status', 'Assigned to', 'Purchased', 'Warranty ends', 'Value MXN']
     },
     es: {
@@ -58,7 +58,7 @@
       tAdded: 'Activo registrado', tSaved: 'Cambios guardados', tDeleted: 'Activo eliminado', tDone: 'Listo', tReset: 'Datos de la demo restaurados', tCsv: 'CSV descargado',
       confirmDelete: '¿Eliminar este activo? Solo afecta los datos de la demo en tu navegador.',
       eName: 'Escribe un nombre.', eDates: 'La garantía debe terminar después de la compra.', eCost: 'Escribe un valor válido.',
-      newTitle: 'Nuevo activo', editTitle: 'Editar activo', assets: '{n} activos', total: 'Valor total',
+      newTitle: 'Nuevo activo', editTitle: 'Editar activo', assets: '{n} activos', asset1: '1 activo', total: 'Valor total',
       csvHead: ['Etiqueta', 'Nombre', 'Categoría', 'Marca/modelo', 'Serie', 'Estado', 'Asignado a', 'Compra', 'Fin de garantía', 'Valor MXN']
     }
   });
@@ -95,7 +95,7 @@
     'Washing machine': 'Lavadora', 'Desktop PC': 'PC de escritorio', 'Old laptop': 'Laptop anterior', 'Tablet': 'Tablet', 'Router mesh (3)': 'Router mesh (3)', 'Drill': 'Taladro',
     'Pressure washer': 'Hidrolavadora', 'Air conditioner': 'Aire acondicionado', 'MX Keys + MX Master': 'Teclado y mouse MX', 'Battery swelling reported': 'Batería inflada reportada',
     'Left speaker not working': 'No funciona la bocina izquierda', 'License renewal pending': 'Renovación de licencia pendiente', 'Extended warranty': 'Garantía extendida',
-    'Not draining — technician scheduled': 'No desagua — técnico agendado' };
+    'Not draining, technician scheduled': 'No desagua, técnico agendado' };
   function tx(s) { return L.lang === 'es' && NAME_ES[s] ? NAME_ES[s] : s; }
   function catName(mode, c) { var x = ORGS[mode].cats[c]; return x ? x[L.lang === 'es' ? 1 : 0] : c; }
 
@@ -169,7 +169,7 @@
     add(H, 'Streaming box', 'tv', 'Apple TV 4K', 3499, 'use', 'r3', 100, 200, 365);
     add(H, 'Refrigerator', 'appliance', 'LG InstaView', 28999, 'use', 'r2', 600, 700, 730, 'Extended warranty');
     add(H, 'Microwave', 'appliance', 'Panasonic', 2799, 'use', 'r2', 1000, 1100, 365);
-    add(H, 'Dishwasher', 'appliance', 'Bosch Serie 4', 13999, 'repair', null, 800, 900, 730, 'Not draining — technician scheduled');
+    add(H, 'Dishwasher', 'appliance', 'Bosch Serie 4', 13999, 'repair', null, 800, 900, 730, 'Not draining, technician scheduled');
     add(H, 'Washing machine', 'appliance', 'Whirlpool 20 kg', 11999, 'use', 'r6', 350, 360, 365);
     add(H, 'Desktop PC', 'computer', 'Custom Ryzen 7', 21999, 'use', 'r4', 300, 500, 365);
     add(H, 'Laptop', 'computer', 'ASUS Zenbook 14', 18999, 'use', 'r4', 100, 200, 365);
@@ -203,7 +203,19 @@
   function byId(id) { for (var i = 0; i < db.assets.length; i++) if (db.assets[i].id === id) return db.assets[i]; return null; }
   var STATUS_PILL = { use: 'acc', free: 'ok', repair: 'warn', retired: '' };
 
-  function statusPill(s) { return h('span', { class: 'pill ' + STATUS_PILL[s], text: T('s.' + s) }); }
+  function statusPill(s) { return h('span', { class: 'stamp st-' + s, text: T('s.' + s) }); }
+  /* decorative barcode drawn from the tag text (not a real symbology) */
+  function barcode(svgEl, text) {
+    while (svgEl.firstChild) svgEl.removeChild(svgEl.firstChild);
+    var x = 0, bars = [], i, c, k;
+    var src = '*' + String(text) + '*';
+    for (i = 0; i < src.length; i++) {
+      c = src.charCodeAt(i);
+      for (k = 0; k < 4; k++) { var w = 1 + ((c >> k) & 1) + ((c >> (k + 3)) & 1); if (k % 2 === 0) bars.push([x, w]); x += w + 1; }
+    }
+    svgEl.setAttribute('viewBox', '0 0 ' + x + ' 10');
+    bars.forEach(function (b) { var r = document.createElementNS('http://www.w3.org/2000/svg', 'rect'); r.setAttribute('x', b[0]); r.setAttribute('y', 0); r.setAttribute('width', b[1]); r.setAttribute('height', 10); svgEl.appendChild(r); });
+  }
   function warrantyText(a) {
     if (!a.warranty) return { t: T('noWarranty'), c: '' };
     var n = daysTo(a.warranty);
@@ -275,7 +287,7 @@
   function histText(ev, mode) {
     var w = ev.w ? holderName(mode, ev.w) || '—' : '';
     var s = T('h.' + ev.a, { w: w });
-    return ev.n ? s + ' — ' + ev.n : s;
+    return ev.n ? s + ' · ' + ev.n : s;
   }
   function activity() {
     var all = [];
@@ -353,7 +365,7 @@
       g.appendChild(h('article', { class: 'person', tabindex: '0', onclick: function () { state.holderFilter = hd[0]; state.view = 'assets'; renderAll(); } }, [
         h('div', { class: 'person-head' }, [h('span', { class: 'avatar', text: initials }), h('div', null, [h('b', { text: name }), h('br'), h('small', { class: 'muted', text: holderRole(state.mode, hd) })])]),
         ul,
-        h('div', { class: 'tot' }, [h('span', { text: T('assets', { n: items.length }) }), h('b', { text: money(items.reduce(function (t, a) { return t + a.cost; }, 0)) })])
+        h('div', { class: 'tot' }, [h('span', { text: items.length === 1 ? T('asset1') : T('assets', { n: items.length }) }), h('b', { text: money(items.reduce(function (t, a) { return t + a.cost; }, 0)) })])
       ]));
     });
   }
@@ -385,6 +397,8 @@
     pills.appendChild(statusPill(a.status));
     pills.appendChild(h('span', { class: 'pill plain', text: catName(a.mode, a.cat) }));
     K.pattern($('dQr'), a.tag + a.serial);
+    $('dTag2').textContent = a.tag;
+    barcode($('dBar'), a.tag);
     var kv = $('dKv'); clear(kv);
     var w = warrantyText(a);
     [[T('kBrand'), a.brand || '—'], [T('kSerial'), a.serial || '—'], [a.mode === 'home' ? T('kRoom') : T('kHolder'), holderName(a.mode, a.holder) || T('unassigned')],
@@ -540,7 +554,7 @@
     key: 'inventra', lang: function () { return L.lang; },
     steps: [
       { target: null, title: { en: 'Welcome to Inventra', es: 'Bienvenido a Inventra' },
-        body: { en: 'Inventra keeps track of equipment: what you own, who has it, what it is worth and when its warranty ends. Everything here is fictional — try it freely.', es: 'Inventra lleva el control del equipo: qué tienes, quién lo tiene, cuánto vale y cuándo vence su garantía. Todo es ficticio, pruébalo con confianza.' } },
+        body: { en: 'Inventra keeps track of equipment: what you own, who has it, what it is worth and when its warranty ends. Everything here is fictional, so try it freely.', es: 'Inventra lleva el control del equipo: qué tienes, quién lo tiene, cuánto vale y cuándo vence su garantía. Todo es ficticio, pruébalo con confianza.' } },
       { target: '#modeSeg', before: go('dash'), title: { en: 'Company or home', es: 'Empresa u hogar' },
         body: { en: 'In Company mode equipment is handed to employees. In Home mode appliances and devices are organized by room.', es: 'En modo Empresa el equipo se entrega a colaboradores. En modo Hogar los aparatos se organizan por espacio de la casa.' } },
       { target: '#kpis', before: go('dash'), title: { en: 'Health at a glance', es: 'Todo de un vistazo' },

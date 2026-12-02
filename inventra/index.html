@@ -5,9 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Inventra — Asset management demo</title>
+<title>Inventra · Asset management demo</title>
 <link rel="icon" type="image/png" href="../assets/favicon.png">
-<link rel="stylesheet" href="../assets/demo-base.css">
 <link rel="stylesheet" href="../assets/demo-kit.css">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -16,7 +15,7 @@
 <header class="top">
   <div class="top-left">
     <a class="dk-back" href="../#work" data-i18n="back">Portfolio</a>
-    <span class="logo"><span class="logo-mark">I</span>Inventra</span>
+    <span class="logo"><span class="logo-mark" aria-hidden="true"></span>Inventra</span>
     <span class="badge" data-i18n="badge">Demo · fictional data</span>
   </div>
   <div class="top-mid">
@@ -54,22 +53,22 @@
     <div class="kpis" id="kpis"></div>
     <div class="grid-3">
       <div class="panel">
-        <div class="row-between"><h3 data-i18n="d.byCat">Assets by category</h3><span class="muted small" data-i18n="d.byCatHint">Share in use</span></div>
+        <div class="row-between"><h2 data-i18n="d.byCat">Assets by category</h2><span class="muted small" data-i18n="d.byCatHint">Share in use</span></div>
         <div class="bars" id="byCat"></div>
       </div>
       <div class="panel" id="expPanel">
-        <h3 data-i18n="d.expiring">Warranties ending soon</h3>
+        <h2 data-i18n="d.expiring">Warranties ending soon</h2>
         <div class="list" id="expList"></div>
       </div>
     </div>
     <div class="grid-2 mt">
       <div class="panel">
-        <h3 data-i18n="d.status">By status</h3>
+        <h2 data-i18n="d.status">By status</h2>
         <div class="status-strip" id="statusStrip"></div>
         <div class="legend" id="statusLegend"></div>
       </div>
       <div class="panel">
-        <h3 data-i18n="d.recent">Recent activity</h3>
+        <h2 data-i18n="d.recent">Recent activity</h2>
         <div class="list" id="recentList"></div>
       </div>
     </div>
@@ -114,7 +113,7 @@
   <!-- Activity -->
   <section class="view" id="view-activity">
     <div class="panel">
-      <h3 data-i18n="act.title">Everything that happened</h3>
+      <h2 data-i18n="act.title">Everything that happened</h2>
       <div class="tl" id="actList"></div>
     </div>
   </section>
@@ -133,10 +132,14 @@
   </div>
   <div class="drawer-body">
     <div class="tag-card">
-      <div class="qr" id="dQr" aria-hidden="true"></div>
-      <div>
-        <b data-i18n="dr.label">Asset label</b>
-        <p class="muted small" data-i18n="dr.labelHint">Stick it on the device. In this demo the pattern is decorative.</p>
+      <div class="tag-top"><span>Inventra</span><span class="mono" id="dTag2"></span></div>
+      <div class="tag-mid">
+        <div class="qr" id="dQr" aria-hidden="true"></div>
+        <div class="tag-info">
+          <svg class="barcode" id="dBar" aria-hidden="true" preserveAspectRatio="none"></svg>
+          <b data-i18n="dr.label">Asset label</b>
+          <p class="muted small" data-i18n="dr.labelHint">Stick it on the device. In this demo the pattern is decorative.</p>
+        </div>
       </div>
     </div>
     <dl class="kv" id="dKv"></dl>

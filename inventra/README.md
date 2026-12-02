@@ -1,4 +1,4 @@
-# Inventra — asset management demo
+# Inventra · asset management demo
 
 Live: https://jaredrojasb.github.io/Portafolio/inventra/
 
@@ -13,6 +13,10 @@ Inventra keeps track of equipment: what you own, who has it, what it is worth an
 - **People / rooms.** What each person or room currently holds and its value; click to see their assets.
 - **Activity.** Timeline of every registration, assignment, repair and retirement.
 - **Guided tour** on first visit and **English / Spanish** switch.
+
+## Design
+
+Identity: warehouse labels. Concrete-grey floor, white label stock, black aisle signage with a safety-yellow hazard stripe, kraft tags for categories and rubber stamps for status. Each asset opens a printed label with its tag, a QR-style pattern and a barcode drawn from the tag (decorative, not a real symbology). Barlow Condensed for signage, Barlow for text and IBM Plex Mono for tags and serials, all self-hosted. The one bit of motion beyond normal interaction is the status stamp landing when an asset label opens, off under reduced motion.
 
 ## How it is built
 
