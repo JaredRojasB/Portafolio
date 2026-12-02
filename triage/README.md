@@ -1,4 +1,4 @@
-# Triage — conversational service desk demo
+# Triage · conversational service desk demo
 
 Live: https://jaredrojasb.github.io/Portafolio/triage/
 
@@ -14,8 +14,12 @@ Triage is a help desk that talks like a person. Users describe a problem in thei
 - **Insights.** Open tickets, deadlines at risk, self-service resolution rate, average resolution time, tickets by category and priority.
 - **Guided tour** on first visit and **English / Spanish** switch.
 
+## Design
+
+Identity: a help point. Calm and rounded, with emergency-signal amber and priority red used only where they carry meaning (priority, risk, the assistant itself). The layout is built around the conversation: a narrow icon rail on the left (a bottom dock on phones), the chat in the centre and the desk's rules on the right. The guided tour is told by the assistant in chat bubbles, and the demo note appears as a system message inside the chat. Atkinson Hyperlegible, a typeface designed for legibility, is self-hosted; IBM Plex Mono is used for ticket numbers.
+
 ## How it is built
 
-- Plain HTML, CSS and JavaScript, no external libraries and no AI service — the classifier is transparent, deterministic rules.
+- Plain HTML, CSS and JavaScript, no external libraries and no AI service , the classifier is transparent, deterministic rules.
 - Fictional tickets stored in `localStorage` on the visitor's device. Nothing is sent to a server.
 - Security: strict Content-Security-Policy, user text written with `textContent` and sanitized before storage, stored data validated on load.

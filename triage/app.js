@@ -1,4 +1,4 @@
-/* Triage — conversational service desk demo.
+/* Triage · conversational service desk demo.
    Portfolio mockup: rule-based classifier, fictional tickets stored only in this browser (localStorage).
    Security: user text is always written with textContent and sanitized before storage. */
 (function () {
@@ -9,7 +9,7 @@
   var L = new K.I18n({
     en: {
       back: 'Portfolio', badge: 'Demo · fictional data', tour: 'Take the tour', reset: 'Reset demo',
-      title: 'Northwind Service Desk', subtitle: 'Describe a problem in your own words — Triage classifies it, suggests a fix and escalates only when needed.',
+      title: 'Northwind Service Desk', subtitle: 'Describe a problem in your own words. Triage classifies it, suggests a fix and escalates only when needed.',
       'tab.chat': 'Get help', 'tab.queue': 'Technician queue', 'tab.kb': 'Knowledge base', 'tab.stats': 'Insights',
       bot: 'Triage assistant', botSub: 'Usually answers instantly', you: 'Your name', placeholder: 'Describe your problem…', send: 'Send',
       'how.title': 'How Triage decides', 'how.1': 'Understand', 'how.1p': 'Keywords in English and Spanish map your message to a category.',
@@ -19,11 +19,11 @@
       'q.search': 'Search tickets', 'c.ticket': 'Ticket', 'c.cat': 'Category', 'c.prio': 'Priority', 'c.req': 'Requester', 'c.sla': 'Respond by', 'c.status': 'Status',
       'kb.search': 'Search articles', 'kb.hint': 'These are the guides the assistant suggests.', 's.byCat': 'Tickets by category', 's.byPrio': 'Open tickets by priority',
       'd.conv': 'Conversation', 'd.reply': 'Reply to the requester',
-      greet: 'Hi! I am the Triage assistant. Tell me what is going on — for example "my Wi‑Fi keeps dropping" or "I clicked a weird link". You can write in English or Spanish.',
+      greet: 'Hi! I am the Triage assistant. Tell me what is going on, for example "my Wi‑Fi keeps dropping" or "I clicked a weird link". You can write in English or Spanish.',
       quick: ['My Wi‑Fi keeps disconnecting', 'I forgot my password and I am locked out', 'Outlook is not syncing my email', 'The printer is jammed', 'I clicked a suspicious link, urgent', 'Excel keeps crashing'],
       understood: 'Got it. This looks like a {c} issue.', prio: 'Priority {p}', becauseUrg: 'raised because you mentioned: {w}', becauseLow: 'lowered because it sounds non‑urgent', matched: 'Matched: {w}',
       tryThis: 'Try these steps first ({m} min):', solved: 'That fixed it', notSolved: 'Still not working',
-      secNow: 'Security issues are always handled by a person. I opened a ticket right away — meanwhile:',
+      secNow: 'Security issues are always handled by a person. I opened a ticket right away. Meanwhile:',
       unknown: 'I could not match this to a known issue, so I sent it straight to a technician.',
       ticketMade: 'Ticket {id} created with priority {p}. A technician will respond by {d}.', glad: 'Great, glad it is fixed! No ticket needed.', tooShort: 'Could you add a few more details? A sentence or two helps me route it.',
       anon: 'Guest user',
@@ -31,7 +31,7 @@
       overdue: 'Overdue {t}', inT: 'in {t}', done: 'Done', noTickets: 'No tickets here.',
       take: 'Take ticket', reply: 'Send reply', resolve: 'Resolve', reopen: 'Reopen', mine: 'You', unassigned: 'Unassigned',
       kReq: 'Requester', kOwner: 'Owner', kCreated: 'Created', kDue: 'Respond by', kCat: 'Category',
-      whyT: 'Why this priority', whyNone: 'No keywords matched — default routing.',
+      whyT: 'Why this priority', whyNone: 'No keywords matched, so default routing applies.',
       tTaken: 'Ticket assigned to you', tReplied: 'Reply sent', tResolved: 'Ticket resolved', tReopened: 'Ticket reopened', tReset: 'Demo data restored', eReply: 'Write a reply first.',
       k1: 'Open tickets', k2: 'At risk or overdue', k3: 'Solved by self‑service', k4: 'Average resolution', k3s: '{n} of {t} conversations', k1s: '{n} unassigned', k2s: 'Need attention now', k4s: 'Last {n} resolved',
       min: 'min', hr: 'h', day: 'd', mins: '~{m}',
@@ -39,7 +39,7 @@
     },
     es: {
       back: 'Portafolio', badge: 'Demo · datos ficticios', tour: 'Ver recorrido', reset: 'Reiniciar demo',
-      title: 'Mesa de ayuda Northwind', subtitle: 'Describe tu problema con tus palabras — Triage lo clasifica, sugiere una solución y solo escala cuando hace falta.',
+      title: 'Mesa de ayuda Northwind', subtitle: 'Describe tu problema con tus palabras. Triage lo clasifica, sugiere una solución y solo escala cuando hace falta.',
       'tab.chat': 'Pedir ayuda', 'tab.queue': 'Cola de técnicos', 'tab.kb': 'Base de conocimiento', 'tab.stats': 'Estadísticas',
       bot: 'Asistente Triage', botSub: 'Suele responder al instante', you: 'Tu nombre', placeholder: 'Describe tu problema…', send: 'Enviar',
       'how.title': 'Cómo decide Triage', 'how.1': 'Entender', 'how.1p': 'Palabras clave en español e inglés ubican tu mensaje en una categoría.',
@@ -49,11 +49,11 @@
       'q.search': 'Buscar tickets', 'c.ticket': 'Ticket', 'c.cat': 'Categoría', 'c.prio': 'Prioridad', 'c.req': 'Solicitante', 'c.sla': 'Responder antes de', 'c.status': 'Estado',
       'kb.search': 'Buscar artículos', 'kb.hint': 'Estas son las guías que sugiere el asistente.', 's.byCat': 'Tickets por categoría', 's.byPrio': 'Tickets abiertos por prioridad',
       'd.conv': 'Conversación', 'd.reply': 'Responder al solicitante',
-      greet: '¡Hola! Soy el asistente Triage. Cuéntame qué pasa — por ejemplo "se me cae el Wi‑Fi" o "le di clic a un enlace raro". Puedes escribir en español o inglés.',
+      greet: '¡Hola! Soy el asistente Triage. Cuéntame qué pasa, por ejemplo "se me cae el Wi‑Fi" o "le di clic a un enlace raro". Puedes escribir en español o inglés.',
       quick: ['Se me desconecta el Wi‑Fi', 'Olvidé mi contraseña y mi cuenta está bloqueada', 'Outlook no sincroniza mi correo', 'La impresora tiene un atasco', 'Le di clic a un enlace sospechoso, urgente', 'Excel se cierra solo'],
       understood: 'Entendido. Parece un problema de {c}.', prio: 'Prioridad {p}', becauseUrg: 'subió porque mencionaste: {w}', becauseLow: 'bajó porque no suena urgente', matched: 'Coincidencias: {w}',
       tryThis: 'Prueba primero estos pasos ({m} min):', solved: 'Ya quedó', notSolved: 'Sigue fallando',
-      secNow: 'Los temas de seguridad siempre los atiende una persona. Ya abrí un ticket — mientras tanto:',
+      secNow: 'Los temas de seguridad siempre los atiende una persona. Ya abrí un ticket. Mientras tanto:',
       unknown: 'No pude relacionarlo con un problema conocido, así que lo envié directo a un técnico.',
       ticketMade: 'Se creó el ticket {id} con prioridad {p}. Un técnico responderá antes de {d}.', glad: '¡Qué bien que quedó! No hace falta ticket.', tooShort: '¿Puedes dar un poco más de detalle? Una o dos frases me ayudan a canalizarlo.',
       anon: 'Usuario invitado',
@@ -61,7 +61,7 @@
       overdue: 'Vencido hace {t}', inT: 'en {t}', done: 'Listo', noTickets: 'No hay tickets aquí.',
       take: 'Tomar ticket', reply: 'Enviar respuesta', resolve: 'Resolver', reopen: 'Reabrir', mine: 'Tú', unassigned: 'Sin asignar',
       kReq: 'Solicitante', kOwner: 'Responsable', kCreated: 'Creado', kDue: 'Responder antes de', kCat: 'Categoría',
-      whyT: 'Por qué esta prioridad', whyNone: 'Sin palabras clave — canalización por defecto.',
+      whyT: 'Por qué esta prioridad', whyNone: 'Sin palabras clave, se usa la canalización por defecto.',
       tTaken: 'Ticket asignado a ti', tReplied: 'Respuesta enviada', tResolved: 'Ticket resuelto', tReopened: 'Ticket reabierto', tReset: 'Datos de la demo restaurados', eReply: 'Escribe una respuesta primero.',
       k1: 'Tickets abiertos', k2: 'En riesgo o vencidos', k3: 'Resueltos por autoservicio', k4: 'Tiempo promedio de solución', k3s: '{n} de {t} conversaciones', k1s: '{n} sin asignar', k2s: 'Requieren atención ya', k4s: 'Últimos {n} resueltos',
       min: 'min', hr: 'h', day: 'd', mins: '~{m}',
@@ -74,14 +74,14 @@
   /* ---------- Knowledge base ---------- */
   var KB = {
     network: { m: 5, t: { en: 'Wi‑Fi drops or internet is slow', es: 'El Wi‑Fi se cae o el internet está lento' },
-      s: { en: ['Turn Wi‑Fi off and on again.', 'Forget the network and reconnect with your credentials.', 'Restart the laptop.', 'Move closer to an access point or try a network cable.', 'Ask a colleague nearby — if it fails for them too, tell me.'],
-           es: ['Apaga y vuelve a encender el Wi‑Fi.', 'Olvida la red y vuelve a conectarte con tus credenciales.', 'Reinicia la laptop.', 'Acércate a un punto de acceso o prueba con cable de red.', 'Pregunta a un compañero cercano — si a él también le falla, avísame.'] } },
+      s: { en: ['Turn Wi‑Fi off and on again.', 'Forget the network and reconnect with your credentials.', 'Restart the laptop.', 'Move closer to an access point or try a network cable.', 'Ask a colleague nearby. If it fails for them too, tell me.'],
+           es: ['Apaga y vuelve a encender el Wi‑Fi.', 'Olvida la red y vuelve a conectarte con tus credenciales.', 'Reinicia la laptop.', 'Acércate a un punto de acceso o prueba con cable de red.', 'Pregunta a un compañero cercano. Si a él también le falla, avísame.'] } },
     access: { m: 5, t: { en: 'Locked out or forgot password', es: 'Cuenta bloqueada u olvidé mi contraseña' },
       s: { en: ['Use "Forgot password" on the sign‑in page to reset it yourself.', 'If the account is locked after several attempts, wait 15 minutes.', 'Check Caps Lock and keyboard language.', 'For MFA codes, open the authenticator app and make sure the phone time is automatic.', 'Got a new phone? A technician must re‑register your MFA.'],
            es: ['Usa "Olvidé mi contraseña" en la pantalla de inicio para restablecerla tú mismo.', 'Si se bloqueó por varios intentos, espera 15 minutos.', 'Revisa Bloq Mayús y el idioma del teclado.', 'Para códigos MFA, abre la app autenticadora y verifica que la hora del celular sea automática.', '¿Celular nuevo? Un técnico debe registrar de nuevo tu MFA.'] } },
     email: { m: 4, t: { en: 'Outlook is not syncing', es: 'Outlook no sincroniza' },
-      s: { en: ['Confirm you have internet.', 'Look at the bottom bar: if it says "Working offline", turn it off from the Send/Receive tab.', 'Close and reopen Outlook.', 'Check that your mailbox is not full.', 'Open webmail — if it works there, the problem is the app.'],
-           es: ['Confirma que tienes internet.', 'Revisa la barra inferior: si dice "Trabajar sin conexión", desactívalo en la pestaña Enviar y recibir.', 'Cierra y vuelve a abrir Outlook.', 'Verifica que tu buzón no esté lleno.', 'Abre el correo web — si ahí funciona, el problema es la app.'] } },
+      s: { en: ['Confirm you have internet.', 'Look at the bottom bar: if it says "Working offline", turn it off from the Send/Receive tab.', 'Close and reopen Outlook.', 'Check that your mailbox is not full.', 'Open webmail. If it works there, the problem is the app.'],
+           es: ['Confirma que tienes internet.', 'Revisa la barra inferior: si dice "Trabajar sin conexión", desactívalo en la pestaña Enviar y recibir.', 'Cierra y vuelve a abrir Outlook.', 'Verifica que tu buzón no esté lleno.', 'Abre el correo web. Si ahí funciona, el problema es la app.'] } },
     printer: { m: 5, t: { en: 'The printer will not print', es: 'La impresora no imprime' },
       s: { en: ['Check paper, toner and any message on the printer screen.', 'Open the print queue and cancel stuck jobs.', 'Turn the printer off for 30 seconds.', 'Make sure you selected the right printer.', 'For jams, open the indicated tray and pull the paper gently in the direction it travels.'],
            es: ['Revisa papel, tóner y cualquier mensaje en la pantalla de la impresora.', 'Abre la cola de impresión y cancela los trabajos atorados.', 'Apaga la impresora 30 segundos.', 'Verifica que elegiste la impresora correcta.', 'Si hay atasco, abre la bandeja indicada y jala el papel con cuidado en el sentido en que avanza.'] } },
@@ -186,7 +186,7 @@
   var state = { view: 'chat', filter: 'open', q: '', open: null, kq: '' };
   function $(id) { return document.getElementById(id); }
   var PRIO_CLS = { 1: 'err', 2: 'warn', 3: 'acc', 4: '' };
-  function prioPill(p) { return h('span', { class: 'pill plain ' + PRIO_CLS[p], text: 'P' + p }); }
+  function prioPill(p) { return h('span', { class: 'prio p' + p, text: 'P' + p }); }
   function statusPill(s) { return h('span', { class: 'pill ' + (s === 'resolved' ? 'ok' : s === 'waiting' ? '' : s === 'new' ? 'warn' : 'acc'), text: T('st.' + s) }); }
 
   function renderHeader() {
@@ -231,7 +231,7 @@
     return parts.join(' · ');
   }
   function respond(text, r) {
-    var meta = h('div', { class: 'meta' }, [h('span', { class: 'pill acc', text: catName(r.cat) }), h('span', { class: 'pill plain ' + PRIO_CLS[r.prio], text: T('prio', { p: 'P' + r.prio }) })]);
+    var meta = h('div', { class: 'meta' }, [h('span', { class: 'pill acc', text: catName(r.cat) }), h('span', { class: 'prio p' + r.prio, text: T('prio', { p: 'P' + r.prio }) })]);
     var why = reasonLine(r);
     var art = KB[r.cat];
     if (r.cat === 'general') {
@@ -421,7 +421,7 @@
 
   /* ---------- Tour ---------- */
   function go(view) { return function () { closeTicket(); if (state.view !== view) { state.view = view; renderAll(); } }; }
-  var tour = new K.Tour({
+  var tour = new K.Tour({ dock: 'bubble', variant: 'chat',
     key: 'triage', lang: function () { return L.lang; },
     steps: [
       { target: null, title: { en: 'Welcome to Triage', es: 'Bienvenido a Triage' },
@@ -436,8 +436,8 @@
         body: { en: 'Open one to see the conversation and the classifier\'s reasoning, take it, reply to the user and resolve it. Overdue deadlines turn red.', es: 'Abre uno para ver la conversación y el razonamiento del clasificador, tómalo, responde al usuario y resuélvelo. Las fechas vencidas se ponen en rojo.' } },
       { target: '#tabs', before: go('queue'), title: { en: 'Guides and numbers', es: 'Guías y números' },
         body: { en: 'The knowledge base holds the guides the assistant suggests. Insights shows open tickets, deadlines at risk and how many problems users solved on their own.', es: 'La base de conocimiento tiene las guías que sugiere el asistente. Estadísticas muestra tickets abiertos, fechas en riesgo y cuántos problemas resolvieron los usuarios solos.' } },
-      { target: '.top-right', title: { en: 'Always at hand', es: 'Siempre a la mano' },
-        body: { en: 'Replay this tour, switch language or reset the demo. The Portfolio button takes you back.', es: 'Repite este recorrido, cambia el idioma o reinicia la demo. El botón Portafolio te regresa.' } }
+      { target: '#rail', title: { en: 'Always at hand', es: 'Siempre a la mano' },
+        body: { en: 'The rail on the left switches views, replays this tour, changes language and resets the demo. The arrow at the top takes you back to the portfolio.', es: 'El riel de la izquierda cambia de vista, repite este recorrido, cambia el idioma y reinicia la demo. La flecha de arriba te regresa al portafolio.' } }
     ]
   });
   $('tourBtn').addEventListener('click', function () { tour.start(); });
