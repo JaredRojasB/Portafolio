@@ -550,7 +550,7 @@
 
   /* ---------- Tour ---------- */
   function go(view) { return function () { closeDrawer(); if (state.view !== view) { state.view = view; renderAll(); } }; }
-  var tour = new K.Tour({
+  var tour = new K.Tour({ dock: 'side',
     key: 'inventra', lang: function () { return L.lang; },
     steps: [
       { target: null, title: { en: 'Welcome to Inventra', es: 'Bienvenido a Inventra' },

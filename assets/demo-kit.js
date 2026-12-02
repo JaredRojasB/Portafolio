@@ -52,6 +52,8 @@
     this.lang = opts.lang || getLang;
     this.i = 0;
     this.root = null;
+    this.dock = opts.dock || null;        /* e.g. 'side', 'bottom': card stays docked, styled per demo */
+    this.variant = opts.variant || null;  /* extra class on the overlay so each demo can dress it differently */
   }
   Tour.prototype.seen = function () { try { return localStorage.getItem(this.key) === '1'; } catch (e) { return true; } };
   Tour.prototype.start = function () {
@@ -60,7 +62,7 @@
   Tour.prototype.build = function () {
     var self = this;
     if (this.root) this.root.remove();
-    var root = el('div', 'dk-tour');
+    var root = el('div', 'dk-tour' + (this.variant ? ' dk-v-' + this.variant : '') + (this.dock ? ' dk-docked dk-dock-' + this.dock : ''));
     root.setAttribute('role', 'dialog');
     root.setAttribute('aria-modal', 'true');
     var shade = el('div', 'dk-shade');
@@ -116,6 +118,16 @@
     if (!this.root) return;
     var p = this.parts, t = this.target, pad = 8, vw = window.innerWidth, vh = window.innerHeight;
     var cw = Math.min(360, vw - 32);
+    if (this.dock) {
+      p.card.style.width = ''; p.card.style.left = ''; p.card.style.top = '';
+      p.shade.classList.toggle('solid', !t);
+      if (!t) { p.spot.style.display = 'none'; return; }
+      var rr = t.getBoundingClientRect();
+      p.spot.style.display = 'block';
+      p.spot.style.left = (rr.left - pad) + 'px'; p.spot.style.top = (rr.top - pad) + 'px';
+      p.spot.style.width = (rr.width + pad * 2) + 'px'; p.spot.style.height = (rr.height + pad * 2) + 'px';
+      return;
+    }
     p.card.style.width = cw + 'px';
     if (!t) {
       p.spot.style.display = 'none';

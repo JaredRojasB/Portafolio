@@ -12,39 +12,42 @@
 </head>
 <body>
 
-<header class="top">
-  <div class="top-left">
-    <a class="dk-back" href="../#work" data-i18n="back">Portfolio</a>
+<div class="shell">
+<aside class="side" aria-label="Inventra">
+  <div class="side-top">
     <span class="logo"><span class="logo-mark" aria-hidden="true"></span>Inventra</span>
-    <span class="badge" data-i18n="badge">Demo · fictional data</span>
+    <a class="dk-back" href="../#work" data-i18n="back">Portfolio</a>
   </div>
-  <div class="top-mid">
-    <div class="seg" id="modeSeg" role="group" aria-label="Mode">
-      <button type="button" data-mode="company" class="on" data-i18n="mode.company">Company</button>
-      <button type="button" data-mode="home" data-i18n="mode.home">Home</button>
-    </div>
-  </div>
-  <div class="top-right">
-    <button type="button" class="dk-help" id="tourBtn" data-i18n="tour">Take the tour</button>
-    <div class="dk-lang" role="group" aria-label="Language">
-      <button type="button" data-lang="en">EN</button>
-      <button type="button" data-lang="es">ES</button>
-    </div>
-    <button type="button" class="link" id="resetBtn" data-i18n="reset">Reset demo</button>
-  </div>
-</header>
-
-<div class="head">
-  <div>
-    <h1 id="orgName">—</h1>
-    <p class="muted" id="orgMeta">—</p>
+  <div class="seg" id="modeSeg" role="group" aria-label="Mode">
+    <button type="button" data-mode="company" class="on" data-i18n="mode.company">Company</button>
+    <button type="button" data-mode="home" data-i18n="mode.home">Home</button>
   </div>
   <nav class="tabs" id="tabs" aria-label="Views">
-    <button type="button" data-view="dash" class="on" data-i18n="tab.dash">Overview</button>
-    <button type="button" data-view="assets" data-i18n="tab.assets">Assets</button>
-    <button type="button" data-view="people" id="tabPeople">People</button>
-    <button type="button" data-view="activity" data-i18n="tab.activity">Activity</button>
+    <button type="button" data-view="dash" class="on"><span class="aisle">A1</span><span data-i18n="tab.dash">Overview</span></button>
+    <button type="button" data-view="assets"><span class="aisle">A2</span><span data-i18n="tab.assets">Assets</span></button>
+    <button type="button" data-view="people"><span class="aisle">A3</span><span id="tabPeople">People</span></button>
+    <button type="button" data-view="activity"><span class="aisle">A4</span><span data-i18n="tab.activity">Activity</span></button>
   </nav>
+  <div class="side-foot top-right">
+    <button type="button" class="dk-help" id="tourBtn" data-i18n="tour">Take the tour</button>
+    <div class="side-row">
+      <div class="dk-lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en">EN</button>
+        <button type="button" data-lang="es">ES</button>
+      </div>
+      <button type="button" class="link" id="resetBtn" data-i18n="reset">Reset demo</button>
+    </div>
+    <div id="dkNote" class="dk-note"></div>
+  </div>
+</aside>
+
+<div class="col">
+<div class="head">
+  <div>
+    <span class="badge" data-i18n="badge">Demo · fictional data</span>
+    <h1 id="orgName">Inventra</h1>
+    <p class="muted" id="orgMeta"></p>
+  </div>
 </div>
 
 <main>
@@ -118,6 +121,8 @@
     </div>
   </section>
 </main>
+</div>
+</div>
 
 <!-- Drawer -->
 <div class="backdrop" id="backdrop" hidden></div>
