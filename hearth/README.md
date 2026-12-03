@@ -1,8 +1,8 @@
-# Hearth — shared finances demo
+# Hearth · shared finances demo
 
 Live: https://jaredrojasb.github.io/Portafolio/hearth/
 
-Hearth makes shared money clear — for a couple sharing a home or two partners sharing a small business.
+Hearth makes shared money clear , for a couple sharing a home or two partners sharing a small business.
 
 ## What it does
 
@@ -14,6 +14,10 @@ Hearth makes shared money clear — for a couple sharing a home or two partners 
 - **Goals.** Savings goals with progress rings and quick contributions.
 - **Debts.** Payoff projection (months and total interest) with a chart, plus a slider to see how much time and interest an extra monthly payment saves.
 - **Guided tour** on first visit and **English / Spanish** switch.
+
+## Design
+
+Identity: the kitchen table. Warm and personal, built like a phone app even on desktop: one centred column, large rounded cards, round icon buttons at the top and a floating dock at the bottom whose active item expands to show its name. The month is summarised in one dark card with what is left as the headline. Ember and sage separate the two people sharing the money. The guided tour rises as bottom sheets, and the demo note is the last card on the home screen. Young Serif for headings and amounts, Nunito for text, both self-hosted.
 
 ## How it is built
 

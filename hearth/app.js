@@ -1,4 +1,4 @@
-/* Hearth — shared finances demo (household or small business partners).
+/* Hearth · shared finances demo (household or small business partners).
    Portfolio mockup: fictional people and amounts stored only in this browser (localStorage).
    Security: user text written with textContent only and sanitized before storage; stored data validated on load. */
 (function () {
@@ -16,7 +16,7 @@
       'd.note': 'Projections use a fixed annual interest rate and monthly payments. They are estimates for planning, not financial advice.',
       'title.home': 'Lía & Tomás', 'meta.home': 'Household · shared expenses for a couple', 'title.biz': 'Studio Norte', 'meta.biz': 'Small business · two partners sharing costs',
       income: 'Income', revenue: 'Revenue generated', k1: 'Income this month', k1b: 'Revenue this month', k2: 'Spent so far', k3: 'Left this month', k4: 'Saving rate', k2s: '{p}% of income', k3s: 'After fixed bills and spending', k4s: 'Target: 20%',
-      propHint: 'Fixed bills are split in proportion to each person\'s income — fair when incomes differ.', halfHint: 'Fixed bills are split evenly between both.',
+      propHint: 'Fixed bills are split in proportion to each person\'s income, which is fair when incomes differ.', halfHint: 'Fixed bills are split evenly between both.',
       pays: 'pays {a} of fixed bills', share: '{p}% share',
       spentOf: '{s} of {l}', left: '{a} left', over: '{a} over', allCats: 'All categories', noTx: 'No transactions in this category yet.', paidBy: 'paid by {n}',
       eWhat: 'Describe the expense.', eAmt: 'Enter an amount greater than zero.', eDate: 'Choose a date this month.', tAdded: 'Expense added', tDel: 'Expense removed', tGoal: '{a} added to {g}', tReset: 'Demo data restored', tDone: 'Goal reached!',
@@ -33,7 +33,7 @@
       'd.note': 'Las proyecciones usan una tasa anual fija y pagos mensuales. Son estimaciones para planear, no asesoría financiera.',
       'title.home': 'Lía y Tomás', 'meta.home': 'Hogar · gastos compartidos en pareja', 'title.biz': 'Studio Norte', 'meta.biz': 'Pequeño negocio · dos socios que comparten costos',
       income: 'Ingreso', revenue: 'Ingresos generados', k1: 'Ingresos del mes', k1b: 'Ingresos del mes', k2: 'Gastado hasta hoy', k3: 'Disponible del mes', k4: 'Tasa de ahorro', k2s: '{p}% del ingreso', k3s: 'Después de fijos y gastos', k4s: 'Meta: 20%',
-      propHint: 'Los gastos fijos se reparten según el ingreso de cada quien — justo cuando los ingresos son distintos.', halfHint: 'Los gastos fijos se reparten por igual entre los dos.',
+      propHint: 'Los gastos fijos se reparten según el ingreso de cada quien, lo justo cuando los ingresos son distintos.', halfHint: 'Los gastos fijos se reparten por igual entre los dos.',
       pays: 'paga {a} de los fijos', share: '{p}% del total',
       spentOf: '{s} de {l}', left: 'quedan {a}', over: '{a} excedido', allCats: 'Todas las categorías', noTx: 'Aún no hay movimientos en esta categoría.', paidBy: 'pagó {n}',
       eWhat: 'Describe el gasto.', eAmt: 'Escribe un monto mayor a cero.', eDate: 'Elige una fecha de este mes.', tAdded: 'Gasto agregado', tDel: 'Gasto eliminado', tGoal: '{a} abonados a {g}', tReset: 'Datos de la demo restaurados', tDone: '¡Meta cumplida!',
@@ -246,7 +246,7 @@
         msg.textContent = extra && isFinite(base.n) ? T('saveLine', { e: money(extra), m: base.n - withX.n, i: money(base.interest - withX.interest) }) : T('noExtra');
       }
       slider.addEventListener('input', update);
-      var lgA = h('i'), lgB = h('i'); lgA.style.background = '#9aa0a6'; lgB.style.background = '#9c7a2c';
+      var lgA = h('i', { class: 'lg-base' }), lgB = h('i', { class: 'lg-extra' });
       box.appendChild(h('article', { class: 'debt' }, [h('h3', { text: tx(d.name) }),
         h('div', { class: 'facts' }, [h('div', null, [h('span', { text: T('balance') }), h('b', { text: money(d.bal) })]), h('div', null, [h('span', { text: T('rate') }), h('b', { text: d.apr + '%' })]),
           h('div', null, [h('span', { text: T('payment') }), h('b', { text: money(d.pay) })]), h('div', null, [h('span', { text: T('payoff') }), payoffB]),
@@ -274,11 +274,11 @@
   $('resetBtn').addEventListener('click', function () { STORE.clear(); db = seed(); save(); state.extra = {}; K.toast(T('tReset')); renderAll(); });
 
   function go(v) { return function () { if (state.view !== v) { state.view = v; renderAll(); } }; }
-  var tour = new K.Tour({
+  var tour = new K.Tour({ dock: 'sheet', variant: 'hearth',
     key: 'hearth', lang: function () { return L.lang; },
     steps: [
       { target: null, title: { en: 'Welcome to Hearth', es: 'Bienvenido a Hearth' },
-        body: { en: 'Shared money, made clear — for a couple sharing a home or two partners sharing a business. Everything is fictional.', es: 'El dinero compartido, claro — para una pareja que comparte casa o dos socios que comparten negocio. Todo es ficticio.' } },
+        body: { en: 'Shared money, made clear, for a couple sharing a home or two partners sharing a business. Everything is fictional.', es: 'El dinero compartido, claro, para una pareja que comparte casa o dos socios que comparten negocio. Todo es ficticio.' } },
       { target: '#kpis', before: go('ov'), title: { en: 'The month at a glance', es: 'El mes de un vistazo' },
         body: { en: 'Income, what has been spent, what is left and the saving rate against a 20% target.', es: 'Ingresos, lo gastado, lo disponible y la tasa de ahorro contra una meta de 20%.' } },
       { target: '#splitPanel', before: go('ov'), title: { en: 'A fair split', es: 'Un reparto justo' },
@@ -288,9 +288,9 @@
       { target: '#addPanel', before: go('spend'), title: { en: 'Log spending in seconds', es: 'Registra gastos en segundos' },
         body: { en: 'Add an expense, choose who paid and watch the budgets update.', es: 'Agrega un gasto, elige quién pagó y mira cómo se actualizan los presupuestos.' } },
       { target: '#tabs', before: go('spend'), title: { en: 'Goals and debts', es: 'Metas y deudas' },
-        body: { en: 'Contribute to savings goals and, in Debts, slide an extra monthly payment to see how many months and how much interest you save.', es: 'Abona a tus metas de ahorro y, en Deudas, mueve un pago extra mensual para ver cuántos meses e intereses te ahorras.' } },
-      { target: '.top-right', title: { en: 'Always at hand', es: 'Siempre a la mano' },
-        body: { en: 'Replay this tour, switch language or reset the demo. The Portfolio button takes you back.', es: 'Repite este recorrido, cambia el idioma o reinicia la demo. El botón Portafolio te regresa.' } }
+        body: { en: 'The bar at the bottom moves between sections. Contribute to savings goals and, in Debts, slide an extra monthly payment to see how many months and how much interest you save.', es: 'La barra de abajo cambia de sección. Abona a tus metas de ahorro y, en Deudas, mueve un pago extra mensual para ver cuántos meses e intereses te ahorras.' } },
+      { target: '.hello-top', before: go('ov'), title: { en: 'Always at hand', es: 'Siempre a la mano' },
+        body: { en: 'Up top: the arrow takes you back to the portfolio, and the round buttons replay this tour, reset the demo or switch language.', es: 'Arriba: la flecha te regresa al portafolio y los botones redondos repiten este recorrido, reinician la demo o cambian el idioma.' } }
     ]
   });
   $('tourBtn').addEventListener('click', function () { tour.start(); });
