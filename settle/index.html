@@ -5,59 +5,50 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Settle — Payables demo</title>
+<title>Settle · Payables demo</title>
 <link rel="icon" type="image/png" href="../assets/favicon.png">
-<link rel="stylesheet" href="../assets/demo-base.css">
 <link rel="stylesheet" href="../assets/demo-kit.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header class="top">
-  <div class="top-left">
-    <a class="dk-back" href="../#work" data-i18n="back">Portfolio</a>
-    <span class="logo"><span class="logo-mark">$</span>Settle</span>
-    <span class="badge" data-i18n="badge">Demo · fictional data</span>
-  </div>
-  <div class="top-mid">
-    <div class="seg" id="modeSeg" role="group" aria-label="Mode">
-      <button type="button" data-mode="biz" class="on" data-i18n="mode.biz">Business</button>
-      <button type="button" data-mode="home" data-i18n="mode.home">Household</button>
-    </div>
-  </div>
+<div class="desk">
+<div class="margin-bar">
+  <a class="dk-back" href="../#work" data-i18n="back">Portfolio</a>
   <div class="top-right">
     <button type="button" class="dk-help" id="tourBtn" data-i18n="tour">Take the tour</button>
+    <button type="button" class="link" id="resetBtn" data-i18n="reset">Reset demo</button>
     <div class="dk-lang" role="group" aria-label="Language">
       <button type="button" data-lang="en">EN</button>
       <button type="button" data-lang="es">ES</button>
     </div>
-    <button type="button" class="link" id="resetBtn" data-i18n="reset">Reset demo</button>
   </div>
-</header>
-
-<div class="head">
-  <div>
-    <h1 id="orgName">—</h1>
-    <p class="muted" id="orgMeta">—</p>
-  </div>
-  <nav class="tabs" id="tabs" aria-label="Views">
-    <button type="button" data-view="dash" class="on" data-i18n="tab.dash">Overview</button>
-    <button type="button" data-view="pay" data-i18n="tab.pay">Payments</button>
-    <button type="button" data-view="ren" data-i18n="tab.ren">Renewals</button>
-    <button type="button" data-view="rep" data-i18n="tab.rep">Reports</button>
-  </nav>
 </div>
+
+<div class="book">
+<article class="ledger">
+  <header class="ledger-head">
+    <div class="ledger-title">
+      <p class="book-of"><span class="logo">Settle</span> <span class="badge" data-i18n="badge">Demo · fictional data</span></p>
+      <h1 id="orgName">Settle</h1>
+      <p id="orgMeta"></p>
+    </div>
+    <div class="seg" id="modeSeg" role="group" aria-label="Mode">
+      <button type="button" data-mode="biz" class="on" data-i18n="mode.biz">Business</button>
+      <button type="button" data-mode="home" data-i18n="mode.home">Household</button>
+    </div>
+  </header>
 
 <main>
   <section class="view on" id="view-dash">
     <div class="kpis" id="kpis"></div>
     <div class="grid-3">
       <div class="panel" id="timelinePanel">
-        <div class="row-between"><h3 data-i18n="d.next">What's coming</h3><button type="button" class="btn sm" id="addBtn2" data-i18n="p.add">Add payment</button></div>
+        <div class="row-between"><h2 data-i18n="d.next">What's coming</h2><button type="button" class="btn sm" id="addBtn2" data-i18n="p.add">Add payment</button></div>
         <div id="buckets"></div>
       </div>
       <div class="panel" id="renPanel">
-        <h3 data-i18n="d.ren">Renewals in the next 60 days</h3>
+        <h2 data-i18n="d.ren">Renewals in the next 60 days</h2>
         <div class="list" id="renSoon"></div>
       </div>
     </div>
@@ -99,11 +90,25 @@
 
   <section class="view" id="view-rep">
     <div class="grid-2">
-      <div class="panel"><h3 id="repGroupTitle">Spending by project</h3><div class="bars" id="repGroup"></div></div>
-      <div class="panel"><h3 data-i18n="rep.month">Last 6 months</h3><div class="cols" id="repMonths"></div><div class="legend" id="repLegend"></div></div>
+      <div class="panel"><h2 id="repGroupTitle">Spending by project</h2><div class="bars" id="repGroup"></div></div>
+      <div class="panel"><h2 data-i18n="rep.month">Last 6 months</h2><div class="cols" id="repMonths"></div><div class="legend" id="repLegend"></div></div>
     </div>
   </section>
 </main>
+
+  <footer class="ledger-foot">
+    <p id="dkNote" class="dk-note"></p>
+  </footer>
+</article>
+
+<nav class="index" id="tabs" aria-label="Views">
+  <button type="button" data-view="dash" class="on" data-i18n="tab.dash">Overview</button>
+  <button type="button" data-view="pay" data-i18n="tab.pay">Payments</button>
+  <button type="button" data-view="ren" data-i18n="tab.ren">Renewals</button>
+  <button type="button" data-view="rep" data-i18n="tab.rep">Reports</button>
+</nav>
+</div>
+</div>
 
 <!-- Payment form -->
 <div class="modal" id="payModal" hidden>

@@ -1,10 +1,10 @@
-/* Settle — payables and renewals demo.
+/* Settle · payables and renewals demo.
    Portfolio mockup: fictional data stored only in this browser (localStorage).
    Security: user text written with textContent only and sanitized before storage; CSV export neutralizes formulas. */
 (function () {
   'use strict';
   var K = window.DemoKit, h = K.h, clear = K.clear, clean = K.clean;
-  var STORE = K.store('settle.demo.v1');
+  var STORE = K.store('settle.demo.v2');
 
   var L = new K.I18n({
     en: {
@@ -24,7 +24,7 @@
       allGroups: 'All', 'st.all': 'All', 'st.pending': 'Pending', 'st.late': 'Overdue', 'st.paid': 'Paid',
       soon: 'Due soon', late: 'Overdue', pending: 'Pending', paid: 'Paid', today: 'Today', tomorrow: 'Tomorrow', inDays: 'in {n} days', ago: '{n} days ago',
       k1: 'Overdue', k2: 'Due in the next 7 days', k3: 'Paid this month', k4: 'Renewals in 30 days', k1s: '{n} payments', k2s: '{n} payments', k3s: '{n} payments', k4s: 'Do not let them lapse',
-      b0: 'Overdue', b1: 'Next 7 days', b2: 'Next 30 days', b3: 'Later (up to 60 days)', nothing: 'Nothing pending here. Nice.',
+      b0: 'Overdue', b1: 'Next 7 days', b2: 'Next 30 days', b3: 'Later (up to 60 days)', nothing: 'Nothing pending here. Nice.', more: '+ {n} more in Payments',
       rowsSum: '{n} payments · pending {p} · paid {q}', noRows: 'No payments match your filters.', repeats: 'Monthly',
       newPay: 'New payment', editPay: 'Edit payment', paidTitle: 'Mark as paid', newRen: 'New renewal',
       edit: 'Edit', del: 'Delete', pay: 'Pay', undo: 'Undo', renew: 'Renew', expired: 'Expired', daysLeft: 'days left', daysAgo: 'days ago', expires: 'Expires {d}', renewCost: 'Renewal {c}',
@@ -50,7 +50,7 @@
       allGroups: 'Todos', 'st.all': 'Todos', 'st.pending': 'Pendientes', 'st.late': 'Vencidos', 'st.paid': 'Pagados',
       soon: 'Por vencer', late: 'Vencido', pending: 'Pendiente', paid: 'Pagado', today: 'Hoy', tomorrow: 'Mañana', inDays: 'en {n} días', ago: 'hace {n} días',
       k1: 'Vencido', k2: 'Vence en los próximos 7 días', k3: 'Pagado este mes', k4: 'Renovaciones en 30 días', k1s: '{n} pagos', k2s: '{n} pagos', k3s: '{n} pagos', k4s: 'Que no se te pasen',
-      b0: 'Vencidos', b1: 'Próximos 7 días', b2: 'Próximos 30 días', b3: 'Después (hasta 60 días)', nothing: 'Nada pendiente aquí.',
+      b0: 'Vencidos', b1: 'Próximos 7 días', b2: 'Próximos 30 días', b3: 'Después (hasta 60 días)', nothing: 'Nada pendiente aquí.', more: '+ {n} más en Pagos',
       rowsSum: '{n} pagos · pendiente {p} · pagado {q}', noRows: 'Ningún pago coincide con los filtros.', repeats: 'Mensual',
       newPay: 'Nuevo pago', editPay: 'Editar pago', paidTitle: 'Marcar como pagado', newRen: 'Nueva renovación',
       edit: 'Editar', del: 'Eliminar', pay: 'Pagar', undo: 'Deshacer', renew: 'Renovar', expired: 'Vencido', daysLeft: 'días restantes', daysAgo: 'días vencido', expires: 'Vence {d}', renewCost: 'Renovación {c}',
@@ -91,7 +91,7 @@
     }
     function payIt(p, lateDays) { p.status = 'paid'; p.paidOn = addDays(p.due, lateDays || 0); p.method = ['transfer', 'transfer', 'card', 'check'][Math.floor(r() * 4)]; p.ref = 'REF' + Math.floor(100000 + r() * 899999); }
     var monthly = {
-      biz: [['Payroll — site crew', 'Weekly payroll (month total)', 'g1', 186000, 5], ['Payroll — site crew', 'Weekly payroll (month total)', 'g2', 92000, 5], ['Office rent', 'Main office lease', 'g3', 38000, 1],
+      biz: [['Payroll, site crew', 'Weekly payroll (month total)', 'g1', 186000, 5], ['Payroll, site crew', 'Weekly payroll (month total)', 'g2', 92000, 5], ['Office rent', 'Main office lease', 'g3', 38000, 1],
             ['Grúas del Norte', 'Crane rental', 'g1', 54000, 12], ['Internet & phones', 'Business plan', 'g3', 3200, 18], ['Social security fees', 'Employer contributions', 'g3', 41000, 17]],
       home: [['Mortgage', 'Monthly installment', 'h1', 14500, 5], ['Electricity', 'Bimonthly bill (avg.)', 'h1', 1150, 20], ['Internet', 'Fiber 500 Mb', 'h1', 699, 12],
              ['Car loan', 'Monthly installment', 'h2', 6800, 15], ['School tuition', 'Monthly fee', 'h3', 5900, 10], ['Gym', 'Membership', 'h4', 899, 3], ['Streaming', 'Video + music bundle', 'h4', 459, 22]]
@@ -107,8 +107,8 @@
       });
     });
     // One-off supplier invoices
-    [['Aceros Rivera', 'Rebar 3/8" — 12 t', 'g1', 214500, -9], ['Concretos Altamira', 'Ready‑mix concrete 60 m³', 'g1', 168000, 3], ['Ferretería La Fragua', 'Tools and hardware', 'g2', 18450, -3],
-     ['Electro Instalaciones Vega', 'Electrical works — phase 2', 'g2', 96000, 6], ['Vidrios del Valle', 'Windows — 4th floor', 'g1', 132000, 19], ['Despacho Lomelí', 'Structural review', 'g2', 28000, 26],
+    [['Aceros Rivera', 'Rebar 3/8", 12 t', 'g1', 214500, -9], ['Concretos Altamira', 'Ready‑mix concrete 60 m³', 'g1', 168000, 3], ['Ferretería La Fragua', 'Tools and hardware', 'g2', 18450, -3],
+     ['Electro Instalaciones Vega', 'Electrical works, phase 2', 'g2', 96000, 6], ['Vidrios del Valle', 'Windows, 4th floor', 'g1', 132000, 19], ['Despacho Lomelí', 'Structural review', 'g2', 28000, 26],
      ['Papelería Central', 'Office supplies', 'g3', 2350, -20], ['Aceros Rivera', 'Steel beams', 'g1', 305000, -40], ['Concretos Altamira', 'Ready‑mix concrete 40 m³', 'g2', 112000, -55]].forEach(function (x) {
       var p = P('biz', x[0], x[1], x[2], x[3], addDays(TODAY, x[4]), 0);
       if (x[4] < -15) payIt(p, 2);
@@ -117,15 +117,15 @@
       P('home', x[0], x[1], x[2], x[3], addDays(TODAY, x[4]), 0);
     });
     function R(mode, name, kind, days, cost, every) { rens.push({ id: 'r' + (++id), mode: mode, name: name, kind: kind, exp: addDays(TODAY, days), cost: cost, every: every }); }
-    R('biz', 'Vehicle insurance — pickup truck', 'insurance', 12, 18900, 12);
+    R('biz', 'Vehicle insurance, pickup truck', 'insurance', 12, 18900, 12);
     R('biz', 'Tax digital signature certificate', 'cert', 27, 0, 48);
     R('biz', 'Accounting software license', 'license', 46, 9800, 12);
-    R('biz', 'Building permit — Torre Alameda', 'permit', 120, 35000, 12);
+    R('biz', 'Building permit, Torre Alameda', 'permit', 120, 35000, 12);
     R('biz', 'Liability insurance', 'insurance', -3, 42000, 12);
     R('biz', 'Domain and hosting', 'sub', 210, 2400, 12);
     R('home', 'Car insurance', 'insurance', 8, 11200, 12);
     R('home', 'Home insurance', 'insurance', 95, 6400, 12);
-    R('home', 'Passport — Ana', 'permit', 52, 1700, 72);
+    R('home', 'Passport, Ana', 'permit', 52, 1700, 72);
     R('home', 'Driver\'s license', 'permit', 300, 1100, 36);
     R('home', 'Cloud storage 2 TB', 'sub', 19, 1990, 12);
     return { v: 1, pays: pays, rens: rens, seq: id };
@@ -148,16 +148,16 @@
   function save() { STORE.save(db); }
 
   /* ---------- Translated seed text ---------- */
-  var ES = { 'Payroll — site crew': 'Nómina — cuadrilla de obra', 'Weekly payroll (month total)': 'Nómina semanal (total del mes)', 'Office rent': 'Renta de oficina', 'Main office lease': 'Arrendamiento oficina central',
+  var ES = { 'Payroll, site crew': 'Nómina, cuadrilla de obra', 'Weekly payroll (month total)': 'Nómina semanal (total del mes)', 'Office rent': 'Renta de oficina', 'Main office lease': 'Arrendamiento oficina central',
     'Crane rental': 'Renta de grúa', 'Internet & phones': 'Internet y telefonía', 'Business plan': 'Plan empresarial', 'Social security fees': 'Cuotas de seguridad social', 'Employer contributions': 'Aportaciones patronales',
     'Mortgage': 'Hipoteca', 'Monthly installment': 'Mensualidad', 'Electricity': 'Luz', 'Bimonthly bill (avg.)': 'Recibo bimestral (prom.)', 'Car loan': 'Crédito del auto', 'School tuition': 'Colegiatura',
-    'Monthly fee': 'Cuota mensual', 'Gym': 'Gimnasio', 'Membership': 'Membresía', 'Video + music bundle': 'Paquete video + música', 'Rebar 3/8" — 12 t': 'Varilla 3/8" — 12 t',
-    'Ready‑mix concrete 60 m³': 'Concreto premezclado 60 m³', 'Ready‑mix concrete 40 m³': 'Concreto premezclado 40 m³', 'Tools and hardware': 'Herramienta y ferretería', 'Electrical works — phase 2': 'Instalación eléctrica — fase 2',
-    'Windows — 4th floor': 'Ventanas — piso 4', 'Structural review': 'Revisión estructural', 'Office supplies': 'Papelería de oficina', 'Steel beams': 'Vigas de acero', 'Plumber': 'Plomero',
+    'Monthly fee': 'Cuota mensual', 'Gym': 'Gimnasio', 'Membership': 'Membresía', 'Video + music bundle': 'Paquete video + música', 'Rebar 3/8", 12 t': 'Varilla 3/8", 12 t',
+    'Ready‑mix concrete 60 m³': 'Concreto premezclado 60 m³', 'Ready‑mix concrete 40 m³': 'Concreto premezclado 40 m³', 'Tools and hardware': 'Herramienta y ferretería', 'Electrical works, phase 2': 'Instalación eléctrica, fase 2',
+    'Windows, 4th floor': 'Ventanas, piso 4', 'Structural review': 'Revisión estructural', 'Office supplies': 'Papelería de oficina', 'Steel beams': 'Vigas de acero', 'Plumber': 'Plomero',
     'Water heater repair': 'Reparación de boiler', 'Pediatrician': 'Pediatra', 'Check‑up': 'Consulta', 'Car service': 'Servicio del auto', '30,000 km maintenance': 'Servicio de 30,000 km',
-    'Credit card': 'Tarjeta de crédito', 'Statement balance': 'Saldo del estado de cuenta', 'Vehicle insurance — pickup truck': 'Seguro vehicular — camioneta', 'Tax digital signature certificate': 'Certificado de firma digital fiscal',
-    'Accounting software license': 'Licencia de software contable', 'Building permit — Torre Alameda': 'Licencia de construcción — Torre Alameda', 'Liability insurance': 'Seguro de responsabilidad civil',
-    'Domain and hosting': 'Dominio y hosting', 'Car insurance': 'Seguro del auto', 'Home insurance': 'Seguro de casa', 'Passport — Ana': 'Pasaporte — Ana', 'Driver\'s license': 'Licencia de manejo', 'Cloud storage 2 TB': 'Almacenamiento en la nube 2 TB' };
+    'Credit card': 'Tarjeta de crédito', 'Statement balance': 'Saldo del estado de cuenta', 'Vehicle insurance, pickup truck': 'Seguro vehicular, camioneta', 'Tax digital signature certificate': 'Certificado de firma digital fiscal',
+    'Accounting software license': 'Licencia de software contable', 'Building permit, Torre Alameda': 'Licencia de construcción, Torre Alameda', 'Liability insurance': 'Seguro de responsabilidad civil',
+    'Domain and hosting': 'Dominio y hosting', 'Car insurance': 'Seguro del auto', 'Home insurance': 'Seguro de casa', 'Passport, Ana': 'Pasaporte, Ana', 'Driver\'s license': 'Licencia de manejo', 'Cloud storage 2 TB': 'Almacenamiento en la nube 2 TB' };
   function tx(s) { if (L.lang !== 'es') return s; if (ES[s]) return ES[s]; var m = /^Renewal: (.*)$/.exec(s); return m ? 'Renovación: ' + tx(m[1]) : s; }
 
   /* ---------- State ---------- */
@@ -212,7 +212,8 @@
       var items = pend.filter(function (p) { return g[1](diff(p.due)); }).sort(function (a, b) { return a.due < b.due ? -1 : 1; });
       if (!items.length) return; any = true;
       var box = h('div', { class: 'bucket ' + g[2] }, [h('div', { class: 'bucket-head' }, [h('b', { text: g[0] + ' · ' + items.length }), h('span', { text: money(sum(items)) })])]);
-      items.slice(0, 6).forEach(function (p) { box.appendChild(payLine(p)); });
+      items.slice(0, 3).forEach(function (p) { box.appendChild(payLine(p)); });
+      if (items.length > 3) box.appendChild(h('button', { type: 'button', class: 'more', text: T('more', { n: items.length - 3 }), onclick: function () { state.view = 'pay'; state.status = g[2] === 'late' ? 'late' : 'pending'; renderAll(); } }));
       bx.appendChild(box);
     });
     if (!any) bx.appendChild(h('p', { class: 'muted', text: T('nothing') }));
@@ -323,7 +324,7 @@
     var lg = $('repLegend'); clear(lg);
     lg.appendChild(h('span', null, [h('i', { class: 'paid' }), T('paidLegend')]));
     lg.appendChild(h('span', null, [h('i', { class: 'pend' }), T('pendLegend')]));
-    lg.querySelector('.paid').style.background = 'var(--accent)'; lg.querySelector('.pend').style.background = '#c9d8dc';
+    
   }
 
   /* ---------- Forms ---------- */
@@ -414,7 +415,7 @@
   $('resetBtn').addEventListener('click', function () { STORE.clear(); db = seed(); save(); K.toast(T('tReset')); renderAll(); });
 
   function go(view) { return function () { if (state.view !== view) { state.view = view; renderAll(); } }; }
-  var tour = new K.Tour({
+  var tour = new K.Tour({ variant: 'ledger',
     key: 'settle', lang: function () { return L.lang; },
     steps: [
       { target: null, title: { en: 'Welcome to Settle', es: 'Bienvenido a Settle' },
@@ -430,9 +431,9 @@
       { target: '#renGrid', before: go('ren'), title: { en: 'Renewals that cannot lapse', es: 'Renovaciones que no pueden vencer' },
         body: { en: 'Insurance, digital certificates, licenses and permits with a countdown. Renew moves the date forward and records the payment.', es: 'Seguros, certificados digitales, licencias y permisos con cuenta regresiva. Renovar recorre la fecha y registra el pago.' } },
       { target: '#tabs', before: go('rep'), title: { en: 'Reports', es: 'Reportes' },
-        body: { en: 'Spending by project or account and the last six months paid versus pending.', es: 'Gasto por proyecto o cuenta y los últimos seis meses, pagado contra pendiente.' } },
-      { target: '.top-right', title: { en: 'Always at hand', es: 'Siempre a la mano' },
-        body: { en: 'Replay this tour, switch language or reset the demo. The Portfolio button takes you back.', es: 'Repite este recorrido, cambia el idioma o reinicia la demo. El botón Portafolio te regresa.' } }
+        body: { en: 'The index tabs on the edge of the book switch sections. Reports shows spending by project or account and the last six months paid versus pending.', es: 'Las pestañas de índice al borde del libro cambian de sección. Reportes muestra el gasto por proyecto o cuenta y los últimos seis meses, pagado contra pendiente.' } },
+      { target: '.margin-bar', title: { en: 'Always at hand', es: 'Siempre a la mano' },
+        body: { en: 'Above the book: replay these notes, reset the demo or switch language. Portfolio, on the left, takes you back.', es: 'Arriba del libro: repite estas notas, reinicia la demo o cambia el idioma. Portafolio, a la izquierda, te regresa.' } }
     ]
   });
   $('tourBtn').addEventListener('click', function () { tour.start(); });

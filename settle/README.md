@@ -1,8 +1,8 @@
-# Settle — payables and renewals demo
+# Settle · payables and renewals demo
 
 Live: https://jaredrojasb.github.io/Portafolio/settle/
 
-Settle puts every payment that is due in one calm place — suppliers, payroll, household bills — together with the renewals nobody should forget.
+Settle puts every payment that is due in one calm place , suppliers, payroll, household bills , together with the renewals nobody should forget.
 
 ## What it does
 
@@ -13,6 +13,10 @@ Settle puts every payment that is due in one calm place — suppliers, payroll, 
 - **Reports.** Spending by project or account and a six-month paid-versus-pending chart.
 - **CSV export** for accounting, protected against spreadsheet formula injection.
 - **Guided tour** on first visit and **English / Spanish** switch.
+
+## Design
+
+Identity: a bound account book on a desk. Ruled green lines, a double red margin rule and a stitched binding; every amount is set in a serif with tabular figures, and totals close with a double rule. Sections are index tabs on the right edge of the book (they move to the top edge on phones). The guided tour is written as margin notes on ruled paper and circles each element in red pencil instead of darkening the page, and the demo note sits at the foot of the sheet as an accounting footnote. Source Serif 4 and Source Sans 3, self-hosted.
 
 ## How it is built
 
