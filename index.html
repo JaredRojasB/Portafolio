@@ -12,8 +12,10 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://jaredrojasb.github.io/Portafolio/perfil.jpeg">
 <meta name="theme-color" content="#f7f8fa">
-<link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preload" href="assets/fonts/poppins-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/site.css">
 </head>
@@ -21,31 +23,36 @@
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 
 <header class="nav" id="nav">
-  <a href="#top" class="brand" aria-label="Jared Rojas, home"><img src="assets/logo-mark.png" alt="" width="56" height="24"></a>
-  <div class="pill-nav">
-    <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu"><span data-i18n="nav.menu">Menu</span><i aria-hidden="true"></i></button>
-    <a href="#contact" class="contact-btn"><span data-i18n="nav.contact">Contact</span><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#i-arrow-right"/></svg></a>
-  </div>
-  <div class="lang" role="group" aria-label="Language">
-    <button type="button" data-lang="en" aria-pressed="true">EN</button>
-    <button type="button" data-lang="es" aria-pressed="false">ES</button>
+  <a href="#top" class="brand" aria-label="Jared Rojas, home"><svg class="mark" viewBox="8 8 84 84" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="mk-b" d="M28 13H14V87H28M72 13H86V87H72" stroke-width="6"/><path class="mk-i" d="M36 30H42V51A7 7 0 0 1 28 51" stroke-width="7"/><path class="mk-i" d="M58 59V30H64A7.5 7.5 0 0 1 64 45H58M63 45L70 59" stroke-width="7"/><path class="mk-a" d="M43 72H57" stroke-width="6"/></g></svg><span class="brand-name">Jared Rojas</span></a>
+  <nav class="tabs" id="tabs" aria-label="Sections">
+    <ul><li><a href="#top" data-tab="top"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#i-house"/></svg><span data-i18n="nav.home">Home</span></a></li><li><a href="#do" data-tab="do"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#i-layers"/></svg><span data-i18n="nav.do">What I do</span></a></li><li><a href="#about" data-tab="about"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#i-user"/></svg><span data-i18n="nav.about">About</span></a></li><li><a href="#work" data-tab="work"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#i-briefcase"/></svg><span data-i18n="nav.work">Work</span></a></li><li><a href="#contact" data-tab="contact"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#i-mail"/></svg><span data-i18n="nav.contact">Contact</span></a></li></ul>
+    <span class="lamp" id="lamp" aria-hidden="true"></span>
+  </nav>
+  <div class="nav-end">
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="es" aria-pressed="false">ES</button>
+    </div>
+    <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i><span data-i18n="nav.menu">Menu</span></button>
   </div>
 </header>
 
-<div class="menu" id="menu" hidden>
+<div class="menu-veil" id="menuVeil" hidden></div>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
   <nav aria-label="Main">
-    <ol class="menu-links">
-      <li><a href="#about"><span class="mono">01</span><span data-i18n="nav.about">About</span></a></li>
-      <li><a href="#do"><span class="mono">02</span><span data-i18n="nav.do">What I do</span></a></li>
-      <li><a href="#experience"><span class="mono">03</span><span data-i18n="nav.experience">Experience</span></a></li>
-      <li><a href="#work"><span class="mono">04</span><span data-i18n="nav.work">Work</span></a></li>
-      <li><a href="#contact"><span class="mono">05</span><span data-i18n="nav.contact">Contact</span></a></li>
-    </ol>
+    <ol class="menu-links" id="menuLinks"><li><a href="#top" data-cap="cap.home" data-n="01"><span data-i18n="nav.home">Home</span></a></li><li><a href="#do" data-cap="cap.do" data-n="02"><span data-i18n="nav.do">What I do</span></a></li><li><a href="#about" data-cap="cap.about" data-n="03"><span data-i18n="nav.about">About</span></a></li><li><a href="#experience" data-cap="cap.experience" data-n="04"><span data-i18n="nav.experience">Experience</span></a></li><li><a href="#work" data-cap="cap.work" data-n="05"><span data-i18n="nav.work">Work</span></a></li><li><a href="#contact" data-cap="cap.contact" data-n="06"><span data-i18n="nav.contact">Contact</span></a></li></ol>
   </nav>
+  <ul class="menu-social">
+    <li><a href="https://www.linkedin.com/in/jared-jacob-rojas-barr%C3%B3n-b908a0211" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+    <li><a href="https://github.com/JaredRojasB" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+    <li><a href="profile.pdf" download="Jared_Rojas_CV.pdf" data-i18n="contact.pdf">Download CV</a></li>
+  </ul>
+  <p class="menu-cap"><span class="mono" id="capN">01 / 06</span><span id="capT">Where everything starts.</span></p>
   <div class="menu-foot">
-    <a href="profile.pdf" download="Jared_Rojas_CV.pdf" class="btn btn-light"><span data-i18n="contact.pdf">Download CV</span><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#i-file-down"/></svg></a>
-    <a href="mailto:jrojasbarron02@gmail.com" class="menu-mail">jrojasbarron02@gmail.com</a>
+    <svg class="mark" viewBox="8 8 84 84" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="mk-b" d="M28 13H14V87H28M72 13H86V87H72" stroke-width="6"/><path class="mk-i" d="M36 30H42V51A7 7 0 0 1 28 51" stroke-width="7"/><path class="mk-i" d="M58 59V30H64A7.5 7.5 0 0 1 64 45H58M63 45L70 59" stroke-width="7"/><path class="mk-a" d="M43 72H57" stroke-width="6"/></g></svg>
+    <button type="button" class="menu-close" id="menuClose" data-i18n="nav.close">Close</button>
   </div>
+  <div hidden><span hidden data-cap-src="cap.home" data-i18n="cap.home">Where everything starts.</span><span hidden data-cap-src="cap.about" data-i18n="cap.about">Who keeps the lights on.</span><span hidden data-cap-src="cap.do" data-i18n="cap.do">Infrastructure, systems and web.</span><span hidden data-cap-src="cap.experience" data-i18n="cap.experience">Where I have done it.</span><span hidden data-cap-src="cap.work" data-i18n="cap.work">Eight demos you can open.</span><span hidden data-cap-src="cap.contact" data-i18n="cap.contact">Say hello. I reply within a day.</span></div>
 </div>
 
 <main id="main">

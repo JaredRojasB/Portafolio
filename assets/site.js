@@ -25,6 +25,7 @@
     document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false'); });
     try { localStorage.setItem(LANG_KEY, lang); } catch (e) { /* ignore */ }
     splitStatement();
+    lastTab = null;
     onScroll();
   }
 
@@ -45,17 +46,82 @@
     });
   }
 
-  /* ---------- Menu ---------- */
-  var menu = $('menu'), menuBtn = $('menuBtn');
+  /* ---------- Menu: pill opens into a glass card ---------- */
+  var menu = $('menu'), menuBtn = $('menuBtn'), veil = $('menuVeil'), menuLinks = $('menuLinks');
+  var capN = $('capN'), capT = $('capT'), mLinks = menuLinks.querySelectorAll('a');
+  var closing = null;
+  function caption(a) {
+    var src = document.querySelector('[data-cap-src="' + a.getAttribute('data-cap') + '"]');
+    capN.textContent = a.getAttribute('data-n') + ' / 0' + mLinks.length;
+    capT.textContent = src ? src.textContent : '';
+  }
+  function currentLink() {
+    var cur = null;
+    mLinks.forEach(function (a) { if (a.getAttribute('aria-current') === 'true') cur = a; });
+    return cur || mLinks[0];
+  }
   function openMenu(open) {
-    menu.hidden = !open;
-    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    document.documentElement.style.overflow = open ? 'hidden' : '';
-    if (open) { var f = menu.querySelector('a'); if (f) f.focus(); }
+    clearTimeout(closing);
+    if (open) {
+      menu.hidden = false; veil.hidden = false;
+      menu.classList.remove('is-closing'); menu.classList.add('is-open'); veil.classList.add('is-open');
+      menuBtn.setAttribute('aria-expanded', 'true');
+      caption(currentLink());
+      var f = currentLink(); if (f) f.focus({ preventScroll: true });
+    } else {
+      if (menu.hidden) return;
+      menu.classList.remove('is-open'); menu.classList.add('is-closing');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      closing = setTimeout(function () { menu.hidden = true; veil.hidden = true; menu.classList.remove('is-closing'); veil.classList.remove('is-open'); }, reduce ? 0 : 260);
+    }
   }
   menuBtn.addEventListener('click', function () { openMenu(menu.hidden); });
-  menu.addEventListener('click', function (e) { if (e.target.closest('a')) openMenu(false); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { openMenu(false); menuBtn.focus(); } });
+  $('menuClose').addEventListener('click', function () { openMenu(false); menuBtn.focus(); });
+  veil.addEventListener('click', function () { openMenu(false); });
+  menu.addEventListener('click', function (e) { if (e.target.closest('a[href^="#"]')) openMenu(false); });
+  mLinks.forEach(function (a) {
+    function hot() { menuLinks.classList.add('dim'); mLinks.forEach(function (x) { x.classList.toggle('hot', x === a); }); caption(a); }
+    a.addEventListener('mouseenter', hot); a.addEventListener('focus', hot);
+  });
+  menuLinks.addEventListener('mouseleave', function () { menuLinks.classList.remove('dim'); mLinks.forEach(function (x) { x.classList.remove('hot'); }); caption(currentLink()); });
+  document.addEventListener('keydown', function (e) {
+    if (menu.hidden) return;
+    if (e.key === 'Escape') { openMenu(false); menuBtn.focus(); }
+    if (e.key === 'Tab') { /* keep focus inside the card */
+      var f = menu.querySelectorAll('a,button'), first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  /* ---------- Section tabs + lamp ---------- */
+  var tabs = $('tabs'), lamp = $('lamp'), tabLinks = tabs.querySelectorAll('a');
+  var spy = ['top', 'statement', 'do', 'about', 'experience', 'work', 'services', 'skills', 'education', 'contact'];
+  var tabFor = { statement: 'top', top: 'top', about: 'about', do: 'do', experience: 'about', work: 'work', services: 'work', skills: 'work', education: 'work', contact: 'contact' };
+  var menuFor = { statement: '#top', top: '#top', about: '#about', do: '#do', experience: '#experience', work: '#work', services: '#work', skills: '#work', education: '#work', contact: '#contact' };
+  var lastTab = null;
+  function placeLamp(a) {
+    var tr = tabs.getBoundingClientRect(), r = a.getBoundingClientRect();
+    lamp.style.width = r.width + 'px';
+    lamp.style.setProperty('--x', (r.left - tr.left) + 'px');
+    lamp.classList.add('ready');
+  }
+  function activeSection() {
+    var mid = window.innerHeight * 0.35, cur = 'top', best = -Infinity;
+    spy.forEach(function (id) { var el = $(id); if (!el) return; var t = el.getBoundingClientRect().top; if (t <= mid && t > best) { best = t; cur = id; } });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = 'contact';
+    return cur;
+  }
+  function syncTabs() {
+    var sec = activeSection(), t = tabFor[sec];
+    if (sec === lastTab) return;
+    lastTab = sec;
+    tabLinks.forEach(function (a) {
+      var on = a.getAttribute('data-tab') === t;
+      if (on) { a.setAttribute('aria-current', 'true'); placeLamp(a); } else a.removeAttribute('aria-current');
+    });
+    mLinks.forEach(function (a) { if (a.getAttribute('href') === menuFor[sec]) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  }
 
   /* ---------- Scroll-driven pieces (one rAF-throttled handler) ---------- */
   var nav = $('nav');
@@ -75,6 +141,14 @@
     var onDark = false;
     darks.forEach(function (d) { var r = d.getBoundingClientRect(); if (r.top < 60 && r.bottom > 30) onDark = true; });
     nav.classList.toggle('on-dark', onDark);
+    /* on phones the tabs sit at the bottom, so they read the section under them */
+    var tabsDark = onDark;
+    if (window.innerWidth <= 860) {
+      var yb = window.innerHeight - 40; tabsDark = false;
+      darks.forEach(function (d) { var r = d.getBoundingClientRect(); if (r.top < yb && r.bottom > yb) tabsDark = true; });
+    }
+    tabs.classList.toggle('is-dark', tabsDark);
+    syncTabs();
 
     /* tool names glide sideways with the scroll, in opposite directions */
     if (tools && !reduce) {
@@ -115,6 +189,7 @@
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', function () {
+    lastTab = null;
     if (!pinned()) chapters.forEach(function (c) { c.style.transform = ''; c.style.opacity = ''; c.style.zIndex = ''; c.style.pointerEvents = ''; c.style.filter = ''; });
     onScroll();
   });
