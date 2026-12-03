@@ -10,7 +10,7 @@
     en: {
       back: 'Portfolio', badge: 'Demo · fictional data', 'mode.company': 'Company', 'mode.home': 'Home', tour: 'Take the tour', reset: 'Reset demo',
       'tab.dash': 'Overview', 'tab.assets': 'Assets', 'tab.activity': 'Activity', people: 'People', rooms: 'Rooms',
-      'd.byCat': 'Assets by category', 'd.byCatHint': 'Share in use', 'd.expiring': 'Warranties ending soon', 'd.status': 'By status', 'd.recent': 'Recent activity',
+      'd.byCat': 'Assets by category', 'd.byCatHint': 'Each box is one asset. Click a box to open its label.', 'd.expiring': 'Warranties ending soon', 'd.status': 'By status', 'd.recent': 'Recent activity',
       'a.search': 'Search name, tag, serial or person', 'a.export': 'Export CSV', 'a.add': 'Add asset',
       'c.asset': 'Asset', 'c.cat': 'Category', 'c.status': 'Status', 'c.warranty': 'Warranty', 'c.value': 'Value', assignedTo: 'Assigned to', location: 'Location',
       'act.title': 'Everything that happened', close: 'Close', 'dr.label': 'Asset label', 'dr.labelHint': 'Stick it on the device. In this demo the pattern is decorative.', 'dr.history': 'History',
@@ -37,7 +37,7 @@
     es: {
       back: 'Portafolio', badge: 'Demo · datos ficticios', 'mode.company': 'Empresa', 'mode.home': 'Hogar', tour: 'Ver recorrido', reset: 'Reiniciar demo',
       'tab.dash': 'Resumen', 'tab.assets': 'Activos', 'tab.activity': 'Actividad', people: 'Personas', rooms: 'Espacios',
-      'd.byCat': 'Activos por categoría', 'd.byCatHint': 'Porcentaje en uso', 'd.expiring': 'Garantías por vencer', 'd.status': 'Por estado', 'd.recent': 'Actividad reciente',
+      'd.byCat': 'Activos por categoría', 'd.byCatHint': 'Cada caja es un activo. Haz clic en una caja para abrir su etiqueta.', 'd.expiring': 'Garantías por vencer', 'd.status': 'Por estado', 'd.recent': 'Actividad reciente',
       'a.search': 'Busca nombre, etiqueta, serie o persona', 'a.export': 'Exportar CSV', 'a.add': 'Agregar activo',
       'c.asset': 'Activo', 'c.cat': 'Categoría', 'c.status': 'Estado', 'c.warranty': 'Garantía', 'c.value': 'Valor', assignedTo: 'Asignado a', location: 'Ubicación',
       'act.title': 'Todo lo que ha pasado', close: 'Cerrar', 'dr.label': 'Etiqueta del activo', 'dr.labelHint': 'Se pega en el equipo. En esta demo el patrón es decorativo.', 'dr.history': 'Historial',
@@ -255,8 +255,11 @@
       var of = active.filter(function (a) { return a.cat === c; });
       if (!of.length) return;
       var used = of.filter(function (a) { return a.status === 'use'; }).length;
-      var fill = h('i'); fill.style.width = Math.round(used / of.length * 100) + '%';
-      bc.appendChild(h('div', { class: 'bar', title: used + ' / ' + of.length }, [h('span', { text: catName(state.mode, c) }), h('span', { class: 'track' }, [fill]), h('b', { text: used + ' / ' + of.length })]));
+      var crates = h('div', { class: 'crates' });
+      of.forEach(function (a) {
+        crates.appendChild(h('button', { type: 'button', class: 'crate st-' + a.status, title: a.tag + ' · ' + tx(a.name) + ' · ' + T('s.' + a.status), 'aria-label': a.tag + ' ' + tx(a.name) + ', ' + T('s.' + a.status), onclick: function () { openDrawer(a.id); } }));
+      });
+      bc.appendChild(h('div', { class: 'shelf' }, [h('span', { class: 'shelf-label', text: catName(state.mode, c) }), crates, h('b', { text: used + ' / ' + of.length })]));
     });
 
     var el = $('expList'); clear(el);

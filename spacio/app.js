@@ -344,8 +344,8 @@
     });
     p.appendChild(defs);
     /* outer walls, drawn once on entry */
-    p.appendChild(svg('rect', { x: 10, y: 10, width: 980, height: 600, class: 'floor' }));
-    p.appendChild(svg('rect', { x: 10, y: 10, width: 980, height: 600, pathLength: 1, class: 'wall' + (intro ? ' draw' : '') }));
+    p.appendChild(svg('rect', { x: 10, y: 10, width: 980, height: 600, rx: 26, class: 'floor' }));
+    p.appendChild(svg('rect', { x: 10, y: 10, width: 980, height: 600, rx: 26, pathLength: 1, class: 'wall' + (intro ? ' draw' : '') }));
     /* dimension line */
     var dim = svg('g', { class: 'dim' + (intro ? ' late' : '') });
     dim.appendChild(svg('line', { x1: 10, y1: -26, x2: 990, y2: -26 }));
@@ -359,7 +359,7 @@
     p.appendChild(dim);
     /* zones as traced outlines */
     site().rooms.forEach(function (r) {
-      p.appendChild(svg('rect', { x: r.x, y: r.y, width: r.w, height: r.h, class: 'zone' + (intro ? ' late' : '') }));
+      p.appendChild(svg('rect', { x: r.x, y: r.y, width: r.w, height: r.h, rx: 16, class: 'zone' + (intro ? ' late' : '') }));
       var t = svg('text', { x: r.x + 12, y: r.y + 22, class: 'zone-label' + (intro ? ' late' : '') }); t.textContent = zoneName(r.label).toUpperCase(); p.appendChild(t);
     });
     /* title block */
@@ -376,7 +376,7 @@
       var st = status(sp, state.date), ok = passesFilter(sp);
       var g = svg('g', { class: 'sp ' + st + (ok ? '' : ' dim') + (state.selected === sp.id ? ' sel' : '') + (intro ? ' late' : ''), tabindex: ok ? '0' : '-1', role: 'button' });
       g.setAttribute('aria-label', spName(sp) + ', ' + (st === 'free' ? T('available') : st === 'part' ? T('partly') : T('fully')));
-      g.appendChild(svg('rect', { x: sp.x, y: sp.y, width: sp.w, height: sp.h, rx: 2 }));
+      g.appendChild(svg('rect', { x: sp.x, y: sp.y, width: sp.w, height: sp.h, rx: sp.type === 'desk' || sp.type === 'booth' ? 7 : 12 }));
       var small = sp.w < 90;
       var t = svg('text', { x: sp.x + sp.w / 2, y: sp.y + sp.h / 2 + (small ? 4 : -2), 'text-anchor': 'middle', class: 'sp-name' + (small ? ' sm' : '') });
       t.textContent = small ? sp.name.replace(/^(Desk|Booth) /, '') : spName(sp); g.appendChild(t);

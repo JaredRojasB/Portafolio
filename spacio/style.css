@@ -77,7 +77,7 @@ button,input,select{font:inherit;color:inherit}
 .day b{font-size:19px;font-weight:700;font-stretch:112%;font-variant-numeric:tabular-nums}
 .day.on{background:var(--ink)}
 .day.on span,.day.on small,.day.on b{color:var(--sheet)}
-.day.on::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--accent)}
+.day.on::after{content:"";position:absolute;left:50%;width:6px;height:6px;margin-left:-3px;bottom:5px;border-radius:50%;background:var(--accent)}
 
 main{max-width:1360px;margin:0 auto;padding:0 24px 40px}
 .view{display:none}
@@ -261,6 +261,64 @@ main{max-width:1360px;margin:0 auto;padding:0 24px 40px}
 @media (hover:hover) and (pointer:fine){.dk-btn:hover{background:var(--accent);border-color:var(--accent)}}
 .dk-note{font-size:12.5px;color:var(--muted)}
 .dk-note b{color:var(--ink2)}
+
+/* ---------- Softer edition: same drawing sheet, rounded everywhere ---------- */
+:root{--r:20px}
+.top{position:sticky;top:12px;margin:12px 16px 0;border:1.5px solid var(--ink);border-radius:999px;padding:8px 10px 8px 12px}
+.logo-mark{border-radius:7px}
+.logo-mark::before{border-radius:3px}
+.badge{border-radius:99px}
+.seg{border-radius:99px;overflow:hidden;padding:3px;gap:3px;border-width:1.5px}
+.seg button{border-radius:99px}
+.seg button+button{border-left:0}
+.link{text-decoration-thickness:1.5px}
+.tabs{border-bottom:0;background:var(--sheet);border:1.5px solid var(--ink);border-radius:99px;padding:4px;gap:2px}
+.tabs button{border-radius:99px;padding:8px 16px}
+.tabs button::after{display:none}
+.tabs button.on{background:var(--ink);color:var(--sheet)}
+.tabs button.on .count{background:var(--accent);color:#fff}
+.count{border-radius:99px}
+.days{gap:6px;padding-bottom:4px}
+.day{width:62px;border:1.5px solid var(--line)!important;border-radius:18px;box-shadow:none;padding:10px 0 9px}
+.day::before{display:none}
+.day.on{border-color:var(--ink)!important}
+.panel,.plan-wrap{border-radius:var(--r)}
+.plan-wrap{padding:22px 22px 12px}
+.detail::before{display:none}
+.detail{border:1.5px solid var(--ink)}
+.chip{border-radius:99px;padding:6px 12px}
+.field input,.field select{border:1.5px solid var(--line);border-radius:14px;padding:0 12px;height:42px}
+.field input:focus,.field select:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-wash)}
+.lg{border-radius:4px}
+.empty-ico{border-radius:12px}
+.facts{border:0;gap:6px}
+.facts span{border:1px solid var(--line);border-radius:99px;padding:4px 10px}
+.slot{border-radius:10px}
+.btn{border-radius:99px;height:46px}
+.bk-actions .btn{height:38px}
+.week-grid{border-top:0;background:var(--sheet);border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
+.wc.mine{border-radius:0}
+.track{border-radius:99px}
+.track i{border-radius:99px}
+.kpis{border-radius:var(--r);overflow:hidden}
+.bar .track{border-radius:99px;background:var(--line-soft)}
+.hist i{border-radius:6px 6px 0 0}
+.bk{border-top:0;border:1.5px solid var(--ink)}
+.pill{border-radius:99px;padding:3px 10px}
+.sheet{border-radius:26px;box-shadow:10px 10px 0 -1px var(--accent)}
+.x{border-radius:50%}
+.qr{border-radius:16px}
+.toast{border-radius:99px;border-left:0;padding:11px 20px}
+.dk-back{border-radius:99px}
+.dk-lang{border-radius:99px;overflow:hidden;padding:2px}
+.dk-lang button{border-radius:99px}
+.dk-help{border-radius:99px}
+.dk-spot{border-radius:22px}
+.dk-card{border-radius:24px}
+.dk-step{border-radius:99px}
+.dk-dots i{border-radius:99px}
+.dk-btn{border-radius:99px}
+@media (max-width:780px){.top{margin:8px 8px 0;border-radius:24px}}
 
 /* ---------- Responsive ---------- */
 @media (max-width:1100px){

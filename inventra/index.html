@@ -54,21 +54,16 @@
   <!-- Overview -->
   <section class="view on" id="view-dash">
     <div class="kpis" id="kpis"></div>
-    <div class="grid-3">
-      <div class="panel">
-        <div class="row-between"><h2 data-i18n="d.byCat">Assets by category</h2><span class="muted small" data-i18n="d.byCatHint">Share in use</span></div>
-        <div class="bars" id="byCat"></div>
-      </div>
+    <div class="rack panel">
+      <div class="row-between"><h2 data-i18n="d.byCat">Assets by category</h2><div class="legend" id="statusLegend"></div></div>
+      <div class="shelves" id="byCat"></div>
+      <p class="muted small rack-hint" data-i18n="d.byCatHint">Each box is one asset. Click a box to open its label.</p>
+    </div>
+    <div class="status-strip" id="statusStrip" aria-hidden="true"></div>
+    <div class="grid-2 mt">
       <div class="panel" id="expPanel">
         <h2 data-i18n="d.expiring">Warranties ending soon</h2>
         <div class="list" id="expList"></div>
-      </div>
-    </div>
-    <div class="grid-2 mt">
-      <div class="panel">
-        <h2 data-i18n="d.status">By status</h2>
-        <div class="status-strip" id="statusStrip"></div>
-        <div class="legend" id="statusLegend"></div>
       </div>
       <div class="panel">
         <h2 data-i18n="d.recent">Recent activity</h2>
