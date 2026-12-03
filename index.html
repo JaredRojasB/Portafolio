@@ -13,7 +13,6 @@
 <meta property="og:image" content="https://jaredrojasb.github.io/Portafolio/perfil.jpeg">
 <meta name="theme-color" content="#f7f8fa">
 <link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/site.css">
@@ -22,50 +21,90 @@
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 
 <header class="nav" id="nav">
-  <div class="nav-inner">
-    <a href="#top" class="brand" aria-label="Jared Rojas, home">
-      <img src="assets/logo-mark.png" alt="" width="40" height="17">
-      <span>Jared Rojas</span>
-    </a>
-    <nav class="nav-links" aria-label="Main">
-      <a href="#about" data-i18n="nav.about">About</a>
-      <a href="#experience" data-i18n="nav.experience">Experience</a>
-      <a href="#work" data-i18n="nav.work">Work</a>
-      <a href="#contact" data-i18n="nav.contact">Contact</a>
-    </nav>
-    <div class="nav-tools">
-      <div class="lang" role="group" aria-label="Language">
-        <button type="button" data-lang="en" aria-pressed="true">EN</button>
-        <button type="button" data-lang="es" aria-pressed="false">ES</button>
-      </div>
-      <a href="profile.pdf" download="Jared_Rojas_CV.pdf" class="btn btn-small" data-i18n="nav.cv">CV</a>
-    </div>
+  <a href="#top" class="brand" aria-label="Jared Rojas, home"><img src="assets/logo-mark.png" alt="" width="56" height="24"></a>
+  <div class="pill-nav">
+    <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu"><span data-i18n="nav.menu">Menu</span><i aria-hidden="true"></i></button>
+    <a href="#contact" class="contact-btn"><span data-i18n="nav.contact">Contact</span><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#i-arrow-right"/></svg></a>
+  </div>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang="es" aria-pressed="false">ES</button>
   </div>
 </header>
 
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Main">
+    <ol class="menu-links">
+      <li><a href="#about"><span class="mono">01</span><span data-i18n="nav.about">About</span></a></li>
+      <li><a href="#do"><span class="mono">02</span><span data-i18n="nav.do">What I do</span></a></li>
+      <li><a href="#experience"><span class="mono">03</span><span data-i18n="nav.experience">Experience</span></a></li>
+      <li><a href="#work"><span class="mono">04</span><span data-i18n="nav.work">Work</span></a></li>
+      <li><a href="#contact"><span class="mono">05</span><span data-i18n="nav.contact">Contact</span></a></li>
+    </ol>
+  </nav>
+  <div class="menu-foot">
+    <a href="profile.pdf" download="Jared_Rojas_CV.pdf" class="btn btn-light"><span data-i18n="contact.pdf">Download CV</span><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#i-file-down"/></svg></a>
+    <a href="mailto:jrojasbarron02@gmail.com" class="menu-mail">jrojasbarron02@gmail.com</a>
+  </div>
+</div>
+
 <main id="main">
   <section class="hero" id="top">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <h1 data-enter data-i18n-html="hero.title">I keep businesses running, <em>and the homes around them too.</em></h1>
-        <p class="lede" data-enter data-i18n="hero.lede">IT Operations &amp; Systems Solutions Engineer at DEIOT, in Guadalajara. I run cloud and on‑premise infrastructure, implement Odoo ERP and CRM, and build web tools people actually enjoy using.</p>
-        <div class="cta" data-enter>
-          <a href="#work" class="btn"><span data-i18n="hero.view">See the work</span><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#i-arrow-right"/></svg></a>
-          <a href="mailto:jrojasbarron02@gmail.com" class="btn btn-ghost" data-i18n="hero.mail">Write to me</a>
-        </div>
-        <p class="status" data-enter><span class="pulse" aria-hidden="true"></span><span data-i18n="hero.status">Taking on new projects and clients</span></p>
-        <dl class="spec" data-enter>
-          <div><dt data-i18n="spec.now">Now</dt><dd data-i18n="spec.nowv">DEIOT, since 2023</dd></div>
-          <div><dt data-i18n="spec.stack">Daily tools</dt><dd>Azure · Intune · Odoo · Linux</dd></div>
-          <div><dt data-i18n="spec.based">Based in</dt><dd data-i18n="spec.basedv">Guadalajara · hybrid or remote</dd></div>
-          <div><dt data-i18n="spec.lang">Languages</dt><dd data-i18n="spec.langv">Spanish, English</dd></div>
-        </dl>
-      </div>
-      <div class="hero-photo" data-enter>
-        <figure class="portrait">
-          <img src="perfil.jpeg" alt="Portrait of Jared Jacob Rojas Barrón" width="1023" height="1537">
-        </figure>
-        <span class="cursor" aria-hidden="true"></span>
+    <div class="hero-photo" aria-hidden="true"><img src="perfil.jpeg" alt="" width="1023" height="1537"></div>
+    <div class="hero-copy">
+      <h1 data-enter><span class="h-name">Jared<br>Rojas</span><span class="h-role">IT Operations &amp; Systems Solutions Engineer</span></h1>
+      <p class="hero-sub" data-enter data-i18n="hero.sub">Infrastructure, business systems and web, for companies and homes in Guadalajara.</p>
+      <p class="status" data-enter><span class="pulse" aria-hidden="true"></span><span data-i18n="hero.status">Taking on new projects and clients</span></p>
+    </div>
+    <a class="scroll-hint" href="#statement"><span data-i18n="hero.scroll">Scroll</span><i aria-hidden="true"></i></a>
+  </section>
+
+  <section class="statement" id="statement">
+    <div class="st-sticky">
+      <p class="st-text" id="stText" data-i18n="hero.title.plain">I keep businesses running, and the homes around them too. I run cloud and on‑premise infrastructure, implement Odoo ERP and CRM, and build web tools people actually enjoy using.</p>
+    </div>
+  </section>
+
+  <section class="do" id="do" aria-labelledby="doTitle">
+    <div class="do-sticky">
+      <div class="do-head wrap"><h2 id="doTitle" data-i18n="do.title">What I do.</h2><p class="do-count mono"><span id="doNow">01</span> / 04</p></div>
+      <div class="do-stage" id="doStage">
+        <article class="chapter">
+          <div class="ch-copy">
+            <p class="ch-n mono">01</p>
+            <h3 data-i18n="do.1.t">Infrastructure and support</h3>
+            <p data-i18n="do.1.p">Identities, devices and servers that simply work: Microsoft Azure, Entra ID and Intune, Linux and Proxmox, and the support cases nobody else can close.</p>
+            <ul class="ch-tags"><li>Azure</li><li>Entra ID</li><li>Intune</li><li>Proxmox</li><li>GLPI</li></ul>
+          </div>
+          <figure class="ch-shot"><img src="assets/shots/triage.webp" alt="" width="1200" height="750" loading="lazy"></figure>
+        </article>
+        <article class="chapter">
+          <div class="ch-copy">
+            <p class="ch-n mono">02</p>
+            <h3 data-i18n="do.2.t">Business systems</h3>
+            <p data-i18n="do.2.p">I map how a company really works and turn it into Odoo ERP and CRM: sales, purchasing, inventory and accounting connected, with the busywork automated.</p>
+            <ul class="ch-tags"><li>Odoo ERP</li><li>CRM</li><li data-i18n="do.2.tag">Process mapping</li><li data-i18n="do.2.tag2">Automation</li></ul>
+          </div>
+          <figure class="ch-shot"><img src="assets/shots/settle.webp" alt="" width="1200" height="750" loading="lazy"></figure>
+        </article>
+        <article class="chapter">
+          <div class="ch-copy">
+            <p class="ch-n mono">03</p>
+            <h3 data-i18n="do.3.t">Websites and web apps</h3>
+            <p data-i18n="do.3.p">Business sites, online stores and custom tools such as booking or inventory systems, designed around the brand and built to be fast, secure and easy to use.</p>
+            <ul class="ch-tags"><li>JavaScript</li><li>HTML/CSS</li><li>Python</li><li>PHP</li><li>SQL</li></ul>
+          </div>
+          <figure class="ch-shot"><img src="assets/shots/mercato.webp" alt="" width="1200" height="750" loading="lazy"></figure>
+        </article>
+        <article class="chapter">
+          <div class="ch-copy">
+            <p class="ch-n mono">04</p>
+            <h3 data-i18n="do.4.t">Homes and small offices</h3>
+            <p data-i18n="do.4.p">Private clouds with no monthly fees, encrypted backups, secure remote access, networks set up properly and computers repaired or given a second life.</p>
+            <ul class="ch-tags"><li>NAS</li><li data-i18n="do.4.tag">Backups</li><li>Tailscale</li><li data-i18n="do.4.tag2">Repairs</li></ul>
+          </div>
+          <figure class="ch-shot"><img src="assets/shots/atlas.webp" alt="" width="1200" height="750" loading="lazy"></figure>
+        </article>
       </div>
     </div>
   </section>
@@ -90,34 +129,6 @@
         <li><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#i-server"/></svg><div><b data-i18n="beyond.cloud">Private cloud and servers</b><span data-i18n="beyond.cloud.p">Home servers for photos, documents and films, with encrypted backups and secure access from anywhere.</span></div></li>
         <li><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#i-headset"/></svg><div><b data-i18n="beyond.help">Remote help</b><span data-i18n="beyond.help.p">Short remote sessions to fix a problem, install software or show how a new tool works.</span></div></li>
       </ul>
-    </div>
-  </section>
-
-  <section id="services" class="section ruled">
-    <div class="wrap">
-      <h2 data-i18n="services.title">Built for the office, sized for the home.</h2>
-      <div class="ledger">
-        <div>
-          <h3><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#i-building-2"/></svg><span data-i18n="services.biz">For businesses</span></h3>
-          <ul>
-            <li data-i18n="services.b1">Odoo ERP and CRM: process mapping, implementation and configuration</li>
-            <li data-i18n="services.b2">Microsoft 365, Azure, Entra ID and Intune administration</li>
-            <li data-i18n="services.b3">IT asset management, onboarding and device lifecycle</li>
-            <li data-i18n="services.b4">Web applications, internal tools and online stores</li>
-            <li data-i18n="services.b5">Advanced support and process automation</li>
-          </ul>
-        </div>
-        <div>
-          <h3><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#i-house"/></svg><span data-i18n="services.home">For homes and small offices</span></h3>
-          <ul>
-            <li data-i18n="services.h1">A private cloud for photos, documents and films, with no monthly fees</li>
-            <li data-i18n="services.h2">Automatic, encrypted backups with retention rules</li>
-            <li data-i18n="services.h3">Secure remote access without opening ports</li>
-            <li data-i18n="services.h4">Network‑wide ad blocking and outage alerts</li>
-            <li data-i18n="services.h5">Websites and small apps for personal brands and family businesses</li>
-          </ul>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -169,18 +180,12 @@
     </div>
   </section>
 
-  <section id="skills" class="section ruled">
-    <div class="wrap">
-      <h2 data-i18n="skills.title">The toolbox.</h2>
-      <div class="skills">
-        <div><h3 data-i18n="skills.cloud">Cloud and identity</h3><p>Microsoft Azure, Entra ID, Intune, Active Directory, Microsoft 365, MFA and conditional access, GLPI</p></div>
-        <div><h3 data-i18n="skills.biz">Business systems</h3><p data-i18n="skills.biz.list">Odoo ERP and CRM, process mapping, workflow automation, data migration, reporting</p></div>
-        <div><h3 data-i18n="skills.infra">Infrastructure</h3><p data-i18n="skills.infra.list">Linux servers (Debian), Proxmox VE, LXC, Docker, NAS and storage, restic backups, Tailscale, AdGuard Home, uptime monitoring</p></div>
-        <div><h3 data-i18n="skills.dev">Development</h3><p>JavaScript, HTML, CSS, Python, PHP, SQL, C#, Google Apps Script, Git</p></div>
-        <div><h3 data-i18n="skills.ai">Automation and AI</h3><p data-i18n="skills.ai.list">Local language models (Ollama), Telegram bots, Home Assistant, Excel and VBA, Power BI</p></div>
-        <div><h3 data-i18n="skills.soft">Ways of working</h3><p data-i18n="skills.soft.list">Clear communication with each area, documentation and manuals, client relationships, Spanish and English</p></div>
-      </div>
+  <section class="tools" aria-label="Tools">
+    <div class="tools-tilt" aria-hidden="true">
+      <div class="m-row"><div class="m-track"><span>Microsoft Azure</span><span>Entra ID</span><span>Intune</span><span>Odoo</span><span>Proxmox</span><span>Docker</span><span>Linux</span><span>Microsoft 365</span><span>GLPI</span><span>Microsoft Azure</span><span>Entra ID</span><span>Intune</span><span>Odoo</span><span>Proxmox</span><span>Docker</span><span>Linux</span><span>Microsoft 365</span><span>GLPI</span></div></div>
+      <div class="m-row rev"><div class="m-track"><span>JavaScript</span><span>Python</span><span>PHP</span><span>SQL</span><span>Git</span><span>Tailscale</span><span>Home Assistant</span><span>Ollama</span><span>Power BI</span><span>JavaScript</span><span>Python</span><span>PHP</span><span>SQL</span><span>Git</span><span>Tailscale</span><span>Home Assistant</span><span>Ollama</span><span>Power BI</span></div></div>
     </div>
+    <p class="sr-only">Microsoft Azure, Entra ID, Intune, Odoo, Proxmox, Docker, Linux, Microsoft 365, GLPI, JavaScript, Python, PHP, SQL, Git, Tailscale, Home Assistant, Ollama, Power BI.</p>
   </section>
 
   <section id="work" class="section">
@@ -195,40 +200,89 @@
       </div>
       <p class="note" data-i18n="work.sub">Each project is a working demo built for this portfolio, with fictional data and its own visual identity. Nothing connects to a real client or server. Designs can be adapted to any brand.</p>
 
-      <ol class="index">
-        <li class="project c-spacio" data-use="business home"><a href="spacio/">
-          <span class="p-name">Spacio</span>
+      <div class="work-grid">
+      <ol class="index" id="index">
+        <li class="project c-spacio" data-shot="assets/shots/spacio.webp" data-use="business home"><a href="spacio/">
+          <img class="p-thumb" src="assets/shots/spacio.webp" alt="" width="1200" height="750" loading="lazy"><span class="p-name">Spacio</span>
           <span class="p-meta"><b data-i18n="p.spacio.cat">Scheduling</b><span data-i18n="p.spacio.desc">Book desks, rooms and shared amenities on an interactive floor plan, in office or residential mode, with rules that prevent double bookings.</span></span>
           <svg class="ico p-go" aria-hidden="true"><use href="assets/icons.svg#i-arrow-up-right"/></svg></a></li>
-        <li class="project c-inventra" data-use="business home"><a href="inventra/">
-          <span class="p-name">Inventra</span>
+        <li class="project c-inventra" data-shot="assets/shots/inventra.webp" data-use="business home"><a href="inventra/">
+          <img class="p-thumb" src="assets/shots/inventra.webp" alt="" width="1200" height="750" loading="lazy"><span class="p-name">Inventra</span>
           <span class="p-meta"><b data-i18n="p.inventra.cat">Asset management</b><span data-i18n="p.inventra.desc">Know what equipment you own, who has it and when its warranty ends, for an IT department or a household.</span></span>
           <svg class="ico p-go" aria-hidden="true"><use href="assets/icons.svg#i-arrow-up-right"/></svg></a></li>
-        <li class="project c-triage" data-use="business"><a href="triage/">
-          <span class="p-name">Triage</span>
+        <li class="project c-triage" data-shot="assets/shots/triage.webp" data-use="business"><a href="triage/">
+          <img class="p-thumb" src="assets/shots/triage.webp" alt="" width="1200" height="750" loading="lazy"><span class="p-name">Triage</span>
           <span class="p-meta"><b data-i18n="p.triage.cat">Service desk</b><span data-i18n="p.triage.desc">A help desk you talk to: it reads the problem, sets a priority, suggests a fix and escalates only when it should.</span></span>
           <svg class="ico p-go" aria-hidden="true"><use href="assets/icons.svg#i-arrow-up-right"/></svg></a></li>
-        <li class="project c-settle" data-use="business home"><a href="settle/">
-          <span class="p-name">Settle</span>
+        <li class="project c-settle" data-shot="assets/shots/settle.webp" data-use="business home"><a href="settle/">
+          <img class="p-thumb" src="assets/shots/settle.webp" alt="" width="1200" height="750" loading="lazy"><span class="p-name">Settle</span>
           <span class="p-meta"><b data-i18n="p.settle.cat">Payables</b><span data-i18n="p.settle.desc">Every payment that is due, plus the renewals nobody should forget, in one calm ledger.</span></span>
           <svg class="ico p-go" aria-hidden="true"><use href="assets/icons.svg#i-arrow-up-right"/></svg></a></li>
-        <li class="project c-vitalis" data-use="business"><a href="vitalis/">
-          <span class="p-name">Vitalis</span>
+        <li class="project c-vitalis" data-shot="assets/shots/vitalis.webp" data-use="business"><a href="vitalis/">
+          <img class="p-thumb" src="assets/shots/vitalis.webp" alt="" width="1200" height="750" loading="lazy"><span class="p-name">Vitalis</span>
           <span class="p-meta"><b data-i18n="p.vitalis.cat">Clinical lab</b><span data-i18n="p.vitalis.desc">Front desk for clinical labs: patients, a searchable study catalog, orders and every sample until delivery.</span></span>
           <svg class="ico p-go" aria-hidden="true"><use href="assets/icons.svg#i-arrow-up-right"/></svg></a></li>
-        <li class="project c-hearth" data-use="home business"><a href="hearth/">
-          <span class="p-name">Hearth</span>
+        <li class="project c-hearth" data-shot="assets/shots/hearth.webp" data-use="home business"><a href="hearth/">
+          <img class="p-thumb" src="assets/shots/hearth.webp" alt="" width="1200" height="750" loading="lazy"><span class="p-name">Hearth</span>
           <span class="p-meta"><b data-i18n="p.hearth.cat">Shared finances</b><span data-i18n="p.hearth.desc">Fair splits, budgets, savings goals and debt payoff plans for couples or business partners.</span></span>
           <svg class="ico p-go" aria-hidden="true"><use href="assets/icons.svg#i-arrow-up-right"/></svg></a></li>
-        <li class="project c-mercato" data-use="business"><a href="mercato/">
-          <span class="p-name">Mercato</span>
+        <li class="project c-mercato" data-shot="assets/shots/mercato.webp" data-use="business"><a href="mercato/">
+          <img class="p-thumb" src="assets/shots/mercato.webp" alt="" width="1200" height="750" loading="lazy"><span class="p-name">Mercato</span>
           <span class="p-meta"><b data-i18n="p.mercato.cat">Online store</b><span data-i18n="p.mercato.desc">A plant shop with catalog, cart and checkout, connected to the owner's orders and inventory.</span></span>
           <svg class="ico p-go" aria-hidden="true"><use href="assets/icons.svg#i-arrow-up-right"/></svg></a></li>
-        <li class="project c-atlas" data-use="home business"><a href="atlas/">
-          <span class="p-name">Atlas</span>
+        <li class="project c-atlas" data-shot="assets/shots/atlas.webp" data-use="home business"><a href="atlas/">
+          <img class="p-thumb" src="assets/shots/atlas.webp" alt="" width="1200" height="750" loading="lazy"><span class="p-name">Atlas</span>
           <span class="p-meta"><b data-i18n="p.atlas.cat">Case study</b><span data-i18n="p.atlas.desc">How a private cloud was built from reused computers: architecture, decisions, results and a simulated console.</span></span>
           <svg class="ico p-go" aria-hidden="true"><use href="assets/icons.svg#i-arrow-up-right"/></svg></a></li>
       </ol>
+      <div class="preview" aria-hidden="true"><div class="pv-frame"><span class="pv-bar"><i></i><i></i><i></i></span><img id="pvImg" src="assets/shots/spacio.webp" alt="" width="1200" height="750"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="packages" id="services">
+    <div class="wrap">
+      <h2 data-i18n="services.title">Built for the office, sized for the home.</h2>
+      <div class="pk-grid">
+        <article class="pk">
+          <p class="pk-k mono" data-i18n="pk.biz.k">For businesses</p>
+          <h3 data-i18n="pk.biz.t">Operations and systems</h3>
+          <ul>
+            <li data-i18n="services.b1">Odoo ERP and CRM: process mapping, implementation and configuration</li>
+            <li data-i18n="services.b2">Microsoft 365, Azure, Entra ID and Intune administration</li>
+            <li data-i18n="services.b3">IT asset management, onboarding and device lifecycle</li>
+            <li data-i18n="services.b4">Web applications, internal tools and online stores</li>
+            <li data-i18n="services.b5">Advanced support and process automation</li>
+          </ul>
+          <div class="pk-foot"><span data-i18n="pk.quote">Quote based on scope</span><a href="#contact" class="btn btn-light btn-small"><span data-i18n="pk.cta">Let's talk</span><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#i-arrow-right"/></svg></a></div>
+        </article>
+        <article class="pk pk-alt">
+          <p class="pk-k mono" data-i18n="pk.home.k">For homes and small offices</p>
+          <h3 data-i18n="pk.home.t">Tech that just works</h3>
+          <ul>
+            <li data-i18n="services.h1">A private cloud for photos, documents and films, with no monthly fees</li>
+            <li data-i18n="services.h2">Automatic, encrypted backups with retention rules</li>
+            <li data-i18n="services.h3">Secure remote access without opening ports</li>
+            <li data-i18n="services.h4">Network‑wide ad blocking and outage alerts</li>
+            <li data-i18n="services.h5">Websites and small apps for personal brands and family businesses</li>
+          </ul>
+          <div class="pk-foot"><span data-i18n="pk.quote">Quote based on scope</span><a href="#contact" class="btn btn-small"><span data-i18n="pk.cta">Let's talk</span><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#i-arrow-right"/></svg></a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="section ruled">
+    <div class="wrap">
+      <h2 data-i18n="skills.title">The toolbox.</h2>
+      <div class="skills">
+        <div><h3 data-i18n="skills.cloud">Cloud and identity</h3><p>Microsoft Azure, Entra ID, Intune, Active Directory, Microsoft 365, MFA and conditional access, GLPI</p></div>
+        <div><h3 data-i18n="skills.biz">Business systems</h3><p data-i18n="skills.biz.list">Odoo ERP and CRM, process mapping, workflow automation, data migration, reporting</p></div>
+        <div><h3 data-i18n="skills.infra">Infrastructure</h3><p data-i18n="skills.infra.list">Linux servers (Debian), Proxmox VE, LXC, Docker, NAS and storage, restic backups, Tailscale, AdGuard Home, uptime monitoring</p></div>
+        <div><h3 data-i18n="skills.dev">Development</h3><p>JavaScript, HTML, CSS, Python, PHP, SQL, C#, Google Apps Script, Git</p></div>
+        <div><h3 data-i18n="skills.ai">Automation and AI</h3><p data-i18n="skills.ai.list">Local language models (Ollama), Telegram bots, Home Assistant, Excel and VBA, Power BI</p></div>
+        <div><h3 data-i18n="skills.soft">Ways of working</h3><p data-i18n="skills.soft.list">Clear communication with each area, documentation and manuals, client relationships, Spanish and English</p></div>
+      </div>
     </div>
   </section>
 
