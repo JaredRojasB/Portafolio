@@ -1,4 +1,4 @@
-# Mercato — e‑commerce demo
+# Mercato · e‑commerce demo
 
 Live: https://jaredrojasb.github.io/Portafolio/mercato/
 
@@ -19,6 +19,10 @@ Mercato is a complete online store for a fictional plant shop, with both sides c
 - Inventory with quick restock; stock changes are reflected in the store immediately.
 
 Also: **guided tour** on first visit and **English / Spanish** switch.
+
+## Design
+
+Identity: a botanical magazine. A thin forest-green strip at the top, a large centred Bodoni nameplate with an issue line, and a text menu under a double rule. The storefront opens with a cover story and a chartreuse coupon sticker, then an editorial grid where every product is numbered and every seventh one is a full feature. The owner dashboard keeps the same editorial voice. The guided tour appears as hanging price tags, and the demo note lives in a real store footer. Bodoni Moda and Work Sans, self-hosted.
 
 ## How it is built
 

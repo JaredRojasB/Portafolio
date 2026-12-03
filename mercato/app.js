@@ -1,4 +1,4 @@
-/* Mercato — e-commerce demo (storefront + owner dashboard).
+/* Mercato · e-commerce demo (storefront + owner dashboard).
    Portfolio mockup: fictional shop and products; no payment is processed and no card data is ever requested.
    Security: user text written with textContent only and sanitized before storage; stored data validated on load. */
 (function () {
@@ -10,7 +10,7 @@
   var L = new K.I18n({
     en: {
       back: 'Portfolio', badge: 'Demo · no real purchases', 'mode.shop': 'Storefront', 'mode.admin': 'Owner dashboard', tour: 'Take the tour',
-      'hs.kicker': 'Plant shop · Guadalajara', 'hs.title': 'Bring the garden home.', 'hs.sub': 'Indoor plants, herbs, pots and everything to care for them. Free delivery on orders over $999.',
+      'hs.kicker': 'Plant shop · Guadalajara', 'strip.ship': 'Free delivery in Guadalajara on orders over $999', 'issue.left': 'Plant shop · Guadalajara', 'cart.short': 'Cart', 'f.about': 'A neighbourhood plant shop with delivery across the city.', 'f.help': 'Help', 'f.l1': 'Delivery in 24 to 48 h', 'f.l2': 'Plant care guide in every order', 'f.l3': 'Pick up in store, free', 'f.visit': 'Visit', 'f.v1': 'Tuesday to Sunday, 9:00 to 19:00', 'f.v2': 'Guadalajara, Jalisco', 'hs.title': 'Bring the garden home.', 'hs.sub': 'Indoor plants, herbs, pots and everything to care for them. Free delivery on orders over $999.',
       'hs.coupon': 'Try coupon DEMO10 for 10% off', 's.search': 'Search plants, pots, tools…', 'sort.pop': 'Most popular', 'sort.low': 'Price: low to high', 'sort.high': 'Price: high to low', 'sort.name': 'Name',
       'a.title': 'Store dashboard', 'a.sub': 'Orders placed in the storefront appear here instantly.', 't.ov': 'Overview', 't.orders': 'Orders', 't.stock': 'Inventory',
       'a.week': 'Sales, last 7 days', 'a.top': 'Best sellers', 'c.order': 'Order', 'c.customer': 'Customer', 'c.items': 'Items', 'c.delivery': 'Delivery', 'c.total': 'Total', 'c.status': 'Status',
@@ -33,7 +33,7 @@
     },
     es: {
       back: 'Portafolio', badge: 'Demo · sin compras reales', 'mode.shop': 'Tienda', 'mode.admin': 'Panel del dueño', tour: 'Ver recorrido',
-      'hs.kicker': 'Vivero · Guadalajara', 'hs.title': 'Lleva el jardín a casa.', 'hs.sub': 'Plantas de interior, hierbas, macetas y todo para cuidarlas. Envío gratis en compras mayores a $999.',
+      'hs.kicker': 'Vivero · Guadalajara', 'strip.ship': 'Envío gratis en Guadalajara en pedidos de más de $999', 'issue.left': 'Vivero · Guadalajara', 'cart.short': 'Carrito', 'f.about': 'Un vivero de barrio con entrega en toda la ciudad.', 'f.help': 'Ayuda', 'f.l1': 'Entrega en 24 a 48 h', 'f.l2': 'Guía de cuidado en cada pedido', 'f.l3': 'Recoge en tienda sin costo', 'f.visit': 'Visítanos', 'f.v1': 'Martes a domingo, 9:00 a 19:00', 'f.v2': 'Guadalajara, Jalisco', 'hs.title': 'Lleva el jardín a casa.', 'hs.sub': 'Plantas de interior, hierbas, macetas y todo para cuidarlas. Envío gratis en compras mayores a $999.',
       'hs.coupon': 'Prueba el cupón DEMO10 con 10% de descuento', 's.search': 'Busca plantas, macetas, herramientas…', 'sort.pop': 'Más populares', 'sort.low': 'Precio: menor a mayor', 'sort.high': 'Precio: mayor a menor', 'sort.name': 'Nombre',
       'a.title': 'Panel de la tienda', 'a.sub': 'Los pedidos hechos en la tienda aparecen aquí al instante.', 't.ov': 'Resumen', 't.orders': 'Pedidos', 't.stock': 'Inventario',
       'a.week': 'Ventas de los últimos 7 días', 'a.top': 'Más vendidos', 'c.order': 'Pedido', 'c.customer': 'Cliente', 'c.items': 'Artículos', 'c.delivery': 'Entrega', 'c.total': 'Total', 'c.status': 'Estado',
@@ -60,7 +60,7 @@
   /* ---------- Catalog: id, en, es, cat, price, art, colors[bg, pot, leaf], light, water, care, size ---------- */
   var P = [
     ['monstera', 'Monstera deliciosa', 'Monstera deliciosa', 'indoor', 649, 'leafy', ['#eaf1e7', '#d9d4cc', '#3f7d4f'], 'lightBright', 'waterMid', 'easy', '60 cm', 'A sculptural classic with split leaves that grows fast in bright rooms.', 'Un clásico escultural de hojas abiertas que crece rápido en espacios luminosos.'],
-    ['pothos', 'Golden pothos', 'Pothos dorado', 'indoor', 249, 'trail', ['#eef2e4', '#f1ede6', '#6e9b3c'], 'lightLow', 'waterMid', 'easy', '25 cm', 'Trailing and forgiving — perfect for shelves and first‑time plant owners.', 'Colgante y noble — ideal para repisas y para quien empieza con plantas.'],
+    ['pothos', 'Golden pothos', 'Pothos dorado', 'indoor', 249, 'trail', ['#eef2e4', '#f1ede6', '#6e9b3c'], 'lightLow', 'waterMid', 'easy', '25 cm', 'Trailing and forgiving, perfect for shelves and first‑time plant owners.', 'Colgante y noble, ideal para repisas y para quien empieza con plantas.'],
     ['snake', 'Snake plant', 'Lengua de suegra', 'indoor', 329, 'tall', ['#eef0ea', '#2f3a36', '#4f7a55'], 'lightLow', 'waterLow', 'easy', '45 cm', 'Upright leaves, very little water and happy almost anywhere.', 'Hojas verticales, muy poco riego y feliz casi en cualquier lugar.'],
     ['fig', 'Fiddle leaf fig', 'Ficus lyrata', 'indoor', 890, 'tree', ['#eaf0e8', '#e6dccd', '#2f6b45'], 'lightBright', 'waterMid', 'medium', '90 cm', 'A statement tree with large violin‑shaped leaves for bright corners.', 'Un árbol protagonista de hojas grandes en forma de violín para esquinas luminosas.'],
     ['lily', 'Peace lily', 'Cuna de Moisés', 'indoor', 389, 'flower', ['#eef1ee', '#ffffff', '#3d7a52'], 'lightLow', 'waterHigh', 'easy', '40 cm', 'Glossy leaves and white blooms; it droops to tell you when it is thirsty.', 'Hojas brillantes y flores blancas; se agacha para avisarte que tiene sed.'],
@@ -350,7 +350,8 @@
     });
   }
 
-  function renderAll() { renderSide(); if (state.side === 'shop') renderShop(); else renderAdmin(); }
+  function renderIssue() { $('issueDate').textContent = (L.lang === 'es' ? 'Edición ' : 'Issue ') + new Date().toLocaleDateString(L.lang === 'es' ? 'es-MX' : 'en-US', { month: 'long', year: 'numeric' }); }
+  function renderAll() { renderIssue(); renderSide(); if (state.side === 'shop') renderShop(); else renderAdmin(); }
 
   /* ---------- Wiring ---------- */
   document.querySelectorAll('#modeSeg button').forEach(function (b) { b.addEventListener('click', function () { state.side = b.getAttribute('data-mode'); closeCart(); renderAll(); window.scrollTo(0, 0); }); });
@@ -378,16 +379,16 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !document.querySelector('.dk-tour')) { document.querySelectorAll('.modal').forEach(function (m) { m.hidden = true; }); closeCart(); } });
 
   var resetBtn = h('button', { type: 'button', class: 'link', id: 'resetBtn', 'data-i18n': 'reset', text: T('reset'), onclick: function () { STORE.clear(); db = seed(); save(); closeCart(); K.toast(T('tReset')); renderAll(); } });
-  document.querySelector('.top-right').insertBefore(resetBtn, $('cartBtn'));
+  document.querySelector('.menu').insertBefore(resetBtn, $('cartBtn'));
 
   function side(sd, view) { return function () { closeCart(); $('pdModal').hidden = true; if (state.side !== sd || (view && state.view !== view)) { state.side = sd; if (view) state.view = view; renderAll(); } }; }
-  var tour = new K.Tour({
+  var tour = new K.Tour({ variant: 'tag',
     key: 'mercato', lang: function () { return L.lang; },
     steps: [
       { target: null, title: { en: 'Welcome to Mercato', es: 'Bienvenido a Mercato' },
         body: { en: 'A complete online store for a fictional plant shop: the customer side and the owner side, connected. Nothing is really charged or shipped.', es: 'Una tienda en línea completa para un vivero ficticio: el lado del cliente y el del dueño, conectados. No se cobra ni se envía nada de verdad.' } },
       { target: '#shopBar', before: side('shop'), title: { en: 'Browse the catalog', es: 'Explora el catálogo' },
-        body: { en: 'Search, filter by category and sort by popularity or price. Stock is live — sold‑out products cannot be added.', es: 'Busca, filtra por categoría y ordena por popularidad o precio. Las existencias son reales — lo agotado no se puede agregar.' } },
+        body: { en: 'Search, filter by category and sort by popularity or price. Stock is live, so sold‑out products cannot be added.', es: 'Busca, filtra por categoría y ordena por popularidad o precio. Las existencias son reales y lo agotado no se puede agregar.' } },
       { target: '#grid', before: side('shop'), title: { en: 'Product pages', es: 'Fichas de producto' },
         body: { en: 'Click a product for its description and care guide, or use + to add it straight to the cart.', es: 'Haz clic en un producto para ver su descripción y guía de cuidado, o usa + para agregarlo directo al carrito.' } },
       { target: '#cartBtn', before: side('shop'), title: { en: 'Cart and checkout', es: 'Carrito y pago' },
@@ -397,9 +398,9 @@
       { target: '#kpis', before: side('admin', 'ov'), title: { en: 'Sales at a glance', es: 'Ventas de un vistazo' },
         body: { en: 'Today\'s sales, weekly orders, average ticket and products running low, plus a 7‑day chart and best sellers.', es: 'Ventas de hoy, pedidos de la semana, ticket promedio y productos por agotarse, además de la gráfica de 7 días y los más vendidos.' } },
       { target: '#tabs', before: side('admin', 'ov'), title: { en: 'Orders and inventory', es: 'Pedidos e inventario' },
-        body: { en: 'Move orders from new to packed, shipped and delivered, and restock products — changes appear in the store immediately.', es: 'Lleva los pedidos de nuevo a empacado, enviado y entregado, y resurte productos — los cambios aparecen en la tienda al instante.' } },
-      { target: '.top-right', title: { en: 'Always at hand', es: 'Siempre a la mano' },
-        body: { en: 'Replay this tour, switch language or reset the demo. The Portfolio button takes you back.', es: 'Repite este recorrido, cambia el idioma o reinicia la demo. El botón Portafolio te regresa.' } }
+        body: { en: 'Move orders from new to packed, shipped and delivered, and restock products; changes appear in the store immediately.', es: 'Lleva los pedidos de nuevo a empacado, enviado y entregado, y resurte productos; los cambios aparecen en la tienda al instante.' } },
+      { target: '.strip', before: side('shop'), title: { en: 'Always at hand', es: 'Siempre a la mano' },
+        body: { en: 'The thin strip at the very top takes you back to the portfolio and switches language. Replay this tour or reset the demo from the menu under the name.', es: 'La franja delgada de arriba te regresa al portafolio y cambia el idioma. Repite este recorrido o reinicia la demo desde el menú bajo el nombre.' } }
     ]
   });
   $('tourBtn').addEventListener('click', function () { tour.start(); });

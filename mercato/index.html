@@ -5,45 +5,44 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Mercato — E‑commerce demo</title>
+<title>Mercato · E‑commerce demo</title>
 <link rel="icon" type="image/png" href="../assets/favicon.png">
-<link rel="stylesheet" href="../assets/demo-base.css">
 <link rel="stylesheet" href="../assets/demo-kit.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header class="top">
-  <div class="top-left">
-    <a class="dk-back" href="../#work" data-i18n="back">Portfolio</a>
-    <span class="logo"><span class="logo-mark">M</span>Mercato</span>
-    <span class="badge" data-i18n="badge">Demo · no real purchases</span>
+<div class="strip">
+  <a class="dk-back" href="../#work" data-i18n="back">Portfolio</a>
+  <p class="strip-msg"><span class="badge" data-i18n="badge">Demo · no real purchases</span><span class="strip-ship" data-i18n="strip.ship">Free delivery in Guadalajara on orders over $999</span></p>
+  <div class="dk-lang" role="group" aria-label="Language">
+    <button type="button" data-lang="en">EN</button>
+    <button type="button" data-lang="es">ES</button>
   </div>
-  <div class="top-mid">
+</div>
+
+<header class="mast">
+  <p class="issue"><span data-i18n="issue.left">Plant shop · Guadalajara</span><span id="issueDate"></span></p>
+  <a class="nameplate" href="#grid"><span class="logo">Mercato</span></a>
+  <nav class="menu top-right" aria-label="Store">
     <div class="seg" id="modeSeg" role="group" aria-label="Side">
       <button type="button" data-mode="shop" class="on" data-i18n="mode.shop">Storefront</button>
       <button type="button" data-mode="admin" data-i18n="mode.admin">Owner dashboard</button>
     </div>
-  </div>
-  <div class="top-right">
+    <span class="menu-sep" aria-hidden="true"></span>
     <button type="button" class="dk-help" id="tourBtn" data-i18n="tour">Take the tour</button>
-    <div class="dk-lang" role="group" aria-label="Language">
-      <button type="button" data-lang="en">EN</button>
-      <button type="button" data-lang="es">ES</button>
-    </div>
-    <button type="button" class="cart-btn" id="cartBtn" aria-label="Cart"><span class="bag" aria-hidden="true"></span><span id="cartCount" class="count">0</span></button>
-  </div>
+    <button type="button" class="cart-btn" id="cartBtn" aria-label="Cart"><span class="bag" aria-hidden="true"></span><span data-i18n="cart.short">Cart</span> <span id="cartCount" class="count">0</span></button>
+  </nav>
 </header>
 
 <!-- Storefront -->
 <div id="shopSide">
-  <section class="hero-store">
-    <div class="hs-inner">
-      <p class="hs-kicker" data-i18n="hs.kicker">Plant shop · Guadalajara</p>
+  <section class="cover">
+    <div class="cover-text">
       <h1 data-i18n="hs.title">Bring the garden home.</h1>
-      <p class="muted" data-i18n="hs.sub">Indoor plants, herbs, pots and everything to care for them. Free delivery on orders over $999.</p>
-      <div class="row"><span class="pill acc plain" data-i18n="hs.coupon">Try coupon DEMO10 for 10% off</span></div>
+      <p data-i18n="hs.sub">Indoor plants, herbs, pots and everything to care for them. Free delivery on orders over $999.</p>
     </div>
+    <p class="sticker"><span data-i18n="hs.coupon">Try coupon DEMO10 for 10% off</span></p>
   </section>
 
   <main>
@@ -75,8 +74,8 @@
     <section class="view on" id="view-ov">
       <div class="kpis" id="kpis"></div>
       <div class="grid-2">
-        <div class="panel"><h3 data-i18n="a.week">Sales, last 7 days</h3><div class="cols" id="weekCols"></div></div>
-        <div class="panel"><h3 data-i18n="a.top">Best sellers</h3><div class="bars" id="topList"></div></div>
+        <div class="panel"><h2 data-i18n="a.week">Sales, last 7 days</h2><div class="cols" id="weekCols"></div></div>
+        <div class="panel"><h2 data-i18n="a.top">Best sellers</h2><div class="bars" id="topList"></div></div>
       </div>
     </section>
     <section class="view" id="view-orders">
@@ -90,7 +89,7 @@
     </section>
     <section class="view" id="view-stock">
       <div class="panel">
-        <div class="row-between"><h3 data-i18n="inv.title">Inventory</h3><span class="muted small" data-i18n="inv.hint">Stock below 5 units is flagged. Changes show in the storefront immediately.</span></div>
+        <div class="row-between"><h2 data-i18n="inv.title">Inventory</h2><span class="muted small" data-i18n="inv.hint">Stock below 5 units is flagged. Changes show in the storefront immediately.</span></div>
         <div class="table-wrap"><table class="data">
           <thead><tr><th data-i18n="c.product">Product</th><th data-i18n="c.cat">Category</th><th class="num" data-i18n="c.price">Price</th><th data-i18n="c.stock">Stock</th><th class="num" data-i18n="c.sold">Sold</th></tr></thead>
           <tbody id="invRows"></tbody>
@@ -174,6 +173,15 @@
     </div>
   </div>
 </div>
+
+<footer class="store-foot">
+  <div class="sf-grid">
+    <div class="sf-brand"><span class="logo">Mercato</span><p data-i18n="f.about">A neighbourhood plant shop with delivery across the city.</p></div>
+    <div><h2 data-i18n="f.help">Help</h2><ul><li data-i18n="f.l1">Delivery in 24 to 48 h</li><li data-i18n="f.l2">Plant care guide in every order</li><li data-i18n="f.l3">Pick up in store, free</li></ul></div>
+    <div><h2 data-i18n="f.visit">Visit</h2><ul><li data-i18n="f.v1">Tuesday to Sunday, 9:00 to 19:00</li><li data-i18n="f.v2">Guadalajara, Jalisco</li></ul></div>
+    <p id="dkNote" class="dk-note sf-note"></p>
+  </div>
+</footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
