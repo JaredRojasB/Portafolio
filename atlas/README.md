@@ -1,4 +1,4 @@
-# Atlas — private cloud case study
+# Atlas · private cloud case study
 
 Live: https://jaredrojasb.github.io/Portafolio/atlas/
 
@@ -17,6 +17,10 @@ Atlas tells a real infrastructure project as a case study: a private cloud for a
 - Service health with response times, quick actions (run backup, pause ad blocking, wake the standby node, restart a service), backup history and alerts timeline.
 
 Also: **guided tour** on first visit and **English / Spanish** switch.
+
+## Design
+
+Identity: a field survey map. There is no header bar: the whole screen is a topographic sheet with contour lines drawn in the browser and a graduated border, and the architecture diagram is the map itself, with animated dashed lines for the VPN, backups and alerts. Everything else floats on top: a title cartouche (back, language, view, tour), a legend with a scale bar and the demo note, and a field-notes panel with the case study. The simulated console swaps into that same panel in navy while the map stays visible. The guided tour uses map-pin callouts over a light veil. On narrow screens the sheet unfolds into one column. Overpass and Overpass Mono, self-hosted.
 
 ## How it is built
 
