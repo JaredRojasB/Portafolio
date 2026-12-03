@@ -1,4 +1,4 @@
-/* Vitalis — clinical lab front desk demo.
+/* Vitalis · clinical lab front desk demo.
    Portfolio mockup: fictional patients, catalog and prices, stored only in this browser (localStorage).
    Security: user text written with textContent only and sanitized before storage; stored data validated on load. */
 (function () {
@@ -8,10 +8,10 @@
 
   var L = new K.I18n({
     en: {
-      back: 'Portfolio', badge: 'Demo · fictional patients', tour: 'Take the tour', reset: 'Reset demo', title: 'Vitalis Lab — Front desk',
+      back: 'Portfolio', badge: 'Demo · fictional patients', tour: 'Take the tour', reset: 'Reset demo', title: 'Front desk', 'band.label': 'Patient at the desk', 'band.none': 'No patient selected', 'band.age': 'Age', 'band.sex': 'Sex', 'band.phone': 'Phone', 'band.last': 'Last visit',
       'tab.new': 'New order', 'tab.work': 'Worklist', 'tab.pts': 'Patients', 'tab.cat': 'Catalog', 'tab.sum': 'Daily summary',
       'n.patient': '1 · Patient', 'n.newPt': '+ New patient', 'n.ptSearch': 'Search by name or phone', 'n.change': 'Change',
-      'n.studies': '2 · Studies', 'n.stSearch': 'Type a code, name or keyword — e.g. BH, glucose, thyroid', 'n.pay': '3 · Payment', 'n.discount': 'Discount',
+      'n.studies': '2 · Studies', 'n.stSearch': 'Type a code, name or keyword, e.g. BH, glucose, thyroid', 'n.pay': '3 · Payment', 'n.discount': 'Discount',
       'd.0': 'None', 'd.10': 'Senior citizen · 10%', 'd.15': 'Company agreement · 15%', 'n.method': 'Payment', 'p.cash': 'Cash', 'p.card': 'Card', 'p.transfer': 'Transfer', 'p.pending': 'Pay on pickup',
       'n.create': 'Create order', 'f.name': 'Full name', 'f.birth': 'Birth date', 'f.sex': 'Sex', 'sex.F': 'Female', 'sex.M': 'Male', 'f.phone': 'Phone', 'f.doctor': 'Referring doctor (optional)',
       'f.savePt': 'Save patient', cancel: 'Cancel',
@@ -19,7 +19,7 @@
       'cat.note': 'Prices are fictional and for demonstration only.', 's.status': 'Today by status', 's.top': 'Most requested this week',
       'dr.history': 'Visit history', 'dr.newOrder': 'New order for this patient', 'rc.addr': 'Demo clinic · fictional address', 'rc.foot': 'Keep this receipt to pick up your results.', 'rc.print': 'Print', 'rc.done': 'Done',
       today: 'Today is {d}', years: '{n} y', noMatch: 'No matches. Try another word or create a new patient.', noStudy: 'No studies match. Try a code like BH or a word like "sugar".',
-      lastVisit: 'Last visit: {d} · {n} studies', firstVisit: 'First visit — welcome!', emptyCart: 'Add studies by searching above.',
+      lastVisit: 'Last visit: {d} · {n} studies', firstVisit: 'First visit, welcome!', emptyCart: 'Add studies by searching above.',
       prepT: 'Preparation needed', subtotal: 'Subtotal', discount: 'Discount', total: 'Total', items: '{n} studies',
       ePt: 'Choose or register a patient first.', eSt: 'Add at least one study.', eName: 'Enter the full name (first and last).', eBirth: 'Enter a valid birth date.', ePhone: 'Enter a 10‑digit phone number.',
       tPt: 'Patient saved', tOrder: 'Order {f} created', tStep: '{f}: {s}', tReset: 'Demo data restored', already: 'Already added',
@@ -33,10 +33,10 @@
       preps: { fast8: 'Fasting 8 h', fast12: 'Fasting 12 h', first: 'First morning urine', none: '—', abst: '3 days without antibiotics', collect3: '3 samples, alternate days' }
     },
     es: {
-      back: 'Portafolio', badge: 'Demo · pacientes ficticios', tour: 'Ver recorrido', reset: 'Reiniciar demo', title: 'Laboratorio Vitalis — Recepción',
+      back: 'Portafolio', badge: 'Demo · pacientes ficticios', tour: 'Ver recorrido', reset: 'Reiniciar demo', title: 'Recepción', 'band.label': 'Paciente en recepción', 'band.none': 'Sin paciente seleccionado', 'band.age': 'Edad', 'band.sex': 'Sexo', 'band.phone': 'Teléfono', 'band.last': 'Última visita',
       'tab.new': 'Nueva orden', 'tab.work': 'Lista de trabajo', 'tab.pts': 'Pacientes', 'tab.cat': 'Catálogo', 'tab.sum': 'Resumen del día',
       'n.patient': '1 · Paciente', 'n.newPt': '+ Nuevo paciente', 'n.ptSearch': 'Busca por nombre o teléfono', 'n.change': 'Cambiar',
-      'n.studies': '2 · Estudios', 'n.stSearch': 'Escribe clave, nombre o palabra — p. ej. BH, glucosa, tiroides', 'n.pay': '3 · Pago', 'n.discount': 'Descuento',
+      'n.studies': '2 · Estudios', 'n.stSearch': 'Escribe clave, nombre o palabra, p. ej. BH, glucosa, tiroides', 'n.pay': '3 · Pago', 'n.discount': 'Descuento',
       'd.0': 'Ninguno', 'd.10': 'Adulto mayor · 10%', 'd.15': 'Convenio empresa · 15%', 'n.method': 'Pago', 'p.cash': 'Efectivo', 'p.card': 'Tarjeta', 'p.transfer': 'Transferencia', 'p.pending': 'Paga al recoger',
       'n.create': 'Crear orden', 'f.name': 'Nombre completo', 'f.birth': 'Fecha de nacimiento', 'f.sex': 'Sexo', 'sex.F': 'Femenino', 'sex.M': 'Masculino', 'f.phone': 'Teléfono', 'f.doctor': 'Médico que refiere (opcional)',
       'f.savePt': 'Guardar paciente', cancel: 'Cancelar',
@@ -44,7 +44,7 @@
       'cat.note': 'Los precios son ficticios y solo para demostración.', 's.status': 'Hoy por estado', 's.top': 'Más solicitados esta semana',
       'dr.history': 'Historial de visitas', 'dr.newOrder': 'Nueva orden para este paciente', 'rc.addr': 'Clínica demo · dirección ficticia', 'rc.foot': 'Conserva este comprobante para recoger tus resultados.', 'rc.print': 'Imprimir', 'rc.done': 'Listo',
       today: 'Hoy es {d}', years: '{n} años', noMatch: 'Sin coincidencias. Prueba otra palabra o registra un paciente nuevo.', noStudy: 'Ningún estudio coincide. Prueba una clave como BH o una palabra como "azúcar".',
-      lastVisit: 'Última visita: {d} · {n} estudios', firstVisit: 'Primera visita — ¡bienvenido!', emptyCart: 'Agrega estudios buscándolos arriba.',
+      lastVisit: 'Última visita: {d} · {n} estudios', firstVisit: 'Primera visita, ¡bienvenido!', emptyCart: 'Agrega estudios buscándolos arriba.',
       prepT: 'Requiere preparación', subtotal: 'Subtotal', discount: 'Descuento', total: 'Total', items: '{n} estudios',
       ePt: 'Primero elige o registra un paciente.', eSt: 'Agrega al menos un estudio.', eName: 'Escribe el nombre completo (nombre y apellido).', eBirth: 'Escribe una fecha de nacimiento válida.', ePhone: 'Escribe un teléfono de 10 dígitos.',
       tPt: 'Paciente guardado', tOrder: 'Orden {f} creada', tStep: '{f}: {s}', tReset: 'Datos de la demo restaurados', already: 'Ya está agregado',
@@ -175,6 +175,7 @@
   var state = { view: 'new', pt: null, cart: [], workStatus: 'all', workDay: TODAY, open: null, catArea: '' };
   function $(id) { return document.getElementById(id); }
   function renderHeader() {
+    renderBand();
     $('todayLine').textContent = T('today', { d: fmtDate(TODAY, true) });
     document.querySelectorAll('#tabs button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-view') === state.view); });
     document.querySelectorAll('.view').forEach(function (v) { v.classList.toggle('on', v.id === 'view-' + state.view); });
@@ -198,7 +199,18 @@
     state.pt = id; $('ptQ').value = ''; clear($('ptResults'));
     renderPt(); renderOrder();
   }
+  function renderBand() {
+    var p = state.pt && ptById(state.pt), f = $('bandFacts'); clear(f);
+    $('band').classList.toggle('has', !!p);
+    $('bandName').textContent = p ? p.name : T('band.none');
+    if (!p) return;
+    var last = ordersOf(p.id)[0];
+    [[T('band.age'), T('years', { n: age(p.birth) })], [T('band.sex'), T('sex.' + p.sex)], [T('band.phone'), p.phone], [T('band.last'), last ? fmtDate(last.day) : '·']].forEach(function (x) {
+      f.appendChild(h('div', null, [h('dt', { text: x[0] }), h('dd', { text: x[1] })]));
+    });
+  }
   function renderPt() {
+    renderBand();
     var p = state.pt && ptById(state.pt);
     $('ptPicker').hidden = !!p || !$('ptForm').hidden; $('ptChosen').hidden = !p;
     if (!p) return;
@@ -450,13 +462,13 @@
   $('resetBtn').addEventListener('click', function () { STORE.clear(); db = seed(); save(); state.pt = null; state.cart = []; closePt(); K.toast(T('tReset')); renderAll(); });
 
   function go(view) { return function () { closePt(); if (state.view !== view) { state.view = view; renderAll(); } }; }
-  var tour = new K.Tour({
+  var tour = new K.Tour({ variant: 'tube',
     key: 'vitalis', lang: function () { return L.lang; },
     steps: [
       { target: null, title: { en: 'Welcome to Vitalis', es: 'Bienvenido a Vitalis' },
         body: { en: 'Front desk software for a clinical lab: register patients, build orders from a study catalog and follow every sample until results are delivered. Patients and prices are fictional.', es: 'Software de recepción para laboratorio clínico: registra pacientes, arma órdenes desde un catálogo de estudios y sigue cada muestra hasta entregar resultados. Pacientes y precios son ficticios.' } },
       { target: '#patientPanel', before: go('new'), title: { en: 'Find or register the patient', es: 'Busca o registra al paciente' },
-        body: { en: 'Search by name or phone. If they are new, register them with birth date and phone — the age is calculated automatically.', es: 'Busca por nombre o teléfono. Si es nuevo, regístralo con fecha de nacimiento y teléfono — la edad se calcula sola.' } },
+        body: { en: 'Search by name or phone. If they are new, register them with birth date and phone; the age is calculated automatically.', es: 'Busca por nombre o teléfono. Si es nuevo, regístralo con fecha de nacimiento y teléfono; la edad se calcula sola.' } },
       { target: '#studyPanel', before: go('new'), title: { en: 'Smart study search', es: 'Búsqueda inteligente de estudios' },
         body: { en: 'Type a code like BH or QS6, a name, or a plain word like "sugar", "thyroid" or "orina". Preparation needs such as fasting are gathered automatically.', es: 'Escribe una clave como BH o QS6, un nombre o una palabra como "azúcar", "tiroides" o "urine". Las indicaciones como el ayuno se juntan automáticamente.' } },
       { target: '#payPanel', before: go('new'), title: { en: 'Discounts and payment', es: 'Descuentos y pago' },
@@ -465,7 +477,7 @@
         body: { en: 'The worklist moves each order through registered, sample taken, in process, ready and delivered. Collect pending payments from here too.', es: 'La lista de trabajo lleva cada orden por registrada, muestra tomada, en proceso, lista y entregada. Aquí también cobras lo pendiente.' } },
       { target: '#tabs', before: go('work'), title: { en: 'Patients, catalog and summary', es: 'Pacientes, catálogo y resumen' },
         body: { en: 'Open any patient to see every visit. The catalog lists studies with preparation and turnaround. The daily summary is for the manager.', es: 'Abre cualquier paciente para ver todas sus visitas. El catálogo lista estudios con preparación y tiempo de entrega. El resumen del día es para el encargado.' } },
-      { target: '.top-right', title: { en: 'Always at hand', es: 'Siempre a la mano' },
+      { target: '.util-right', title: { en: 'Always at hand', es: 'Siempre a la mano' },
         body: { en: 'Replay this tour, switch language or reset the demo. The Portfolio button takes you back.', es: 'Repite este recorrido, cambia el idioma o reinicia la demo. El botón Portafolio te regresa.' } }
     ]
   });

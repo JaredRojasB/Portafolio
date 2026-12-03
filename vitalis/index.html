@@ -5,50 +5,59 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Vitalis — Clinical lab front desk demo</title>
+<title>Vitalis · Clinical lab front desk demo</title>
 <link rel="icon" type="image/png" href="../assets/favicon.png">
-<link rel="stylesheet" href="../assets/demo-base.css">
 <link rel="stylesheet" href="../assets/demo-kit.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header class="top">
-  <div class="top-left">
+<header class="util">
+  <div class="util-left">
     <a class="dk-back" href="../#work" data-i18n="back">Portfolio</a>
-    <span class="logo"><span class="logo-mark">V</span>Vitalis</span>
-    <span class="badge" data-i18n="badge">Demo · fictional patients</span>
+    <span class="logo"><span class="logo-mark" aria-hidden="true"></span>Vitalis Lab</span>
   </div>
-  <div class="top-right">
+  <div class="util-right top-right">
+    <span class="badge" data-i18n="badge">Demo · fictional patients</span>
     <button type="button" class="dk-help" id="tourBtn" data-i18n="tour">Take the tour</button>
+    <button type="button" class="link" id="resetBtn" data-i18n="reset">Reset demo</button>
     <div class="dk-lang" role="group" aria-label="Language">
       <button type="button" data-lang="en">EN</button>
       <button type="button" data-lang="es">ES</button>
     </div>
-    <button type="button" class="link" id="resetBtn" data-i18n="reset">Reset demo</button>
   </div>
 </header>
 
-<div class="head">
-  <div>
-    <h1 data-i18n="title">Vitalis Lab — Front desk</h1>
-    <p class="muted" id="todayLine">—</p>
+<section class="band" id="band" aria-live="polite">
+  <div class="band-in">
+    <div class="band-pt">
+      <span class="band-label" data-i18n="band.label">Patient at the desk</span>
+      <b id="bandName">No patient selected</b>
+    </div>
+    <dl class="band-facts" id="bandFacts"></dl>
+    <div class="band-day">
+      <h1 data-i18n="title">Front desk</h1>
+      <p id="todayLine"></p>
+    </div>
   </div>
-  <nav class="tabs" id="tabs" aria-label="Views">
-    <button type="button" data-view="new" class="on" data-i18n="tab.new">New order</button>
-    <button type="button" data-view="work"><span data-i18n="tab.work">Worklist</span> <span class="count" id="workCount">0</span></button>
-    <button type="button" data-view="pts" data-i18n="tab.pts">Patients</button>
-    <button type="button" data-view="cat" data-i18n="tab.cat">Catalog</button>
-    <button type="button" data-view="sum" data-i18n="tab.sum">Daily summary</button>
-  </nav>
-</div>
+  <p id="dkNote" class="dk-note band-note"></p>
+</section>
+
+<div class="frame">
+<nav class="flow" id="tabs" aria-label="Views">
+  <button type="button" data-view="new" class="on"><span class="n">01</span><span class="t" data-i18n="tab.new">New order</span></button>
+  <button type="button" data-view="work"><span class="n">02</span><span class="t"><span data-i18n="tab.work">Worklist</span> <span class="count" id="workCount">0</span></span></button>
+  <button type="button" data-view="pts"><span class="n">03</span><span class="t" data-i18n="tab.pts">Patients</span></button>
+  <button type="button" data-view="cat"><span class="n">04</span><span class="t" data-i18n="tab.cat">Catalog</span></button>
+  <button type="button" data-view="sum"><span class="n">05</span><span class="t" data-i18n="tab.sum">Daily summary</span></button>
+</nav>
 
 <main>
   <!-- New order -->
   <section class="view on" id="view-new">
     <div class="order-grid">
       <div class="panel" id="patientPanel">
-        <div class="row-between"><h3 data-i18n="n.patient">1 · Patient</h3><button type="button" class="link" id="newPtBtn" data-i18n="n.newPt">+ New patient</button></div>
+        <div class="row-between"><h2 data-i18n="n.patient">1 · Patient</h2><button type="button" class="link" id="newPtBtn" data-i18n="n.newPt">+ New patient</button></div>
         <div id="ptPicker">
           <input class="search wide" id="ptQ" type="search" maxlength="60" data-i18n-ph="n.ptSearch" placeholder="Search by name or phone" autocomplete="off">
           <div class="list pick" id="ptResults"></div>
@@ -75,7 +84,7 @@
       </div>
 
       <div class="panel" id="studyPanel">
-        <h3 data-i18n="n.studies">2 · Studies</h3>
+        <h2 data-i18n="n.studies">2 · Studies</h2>
         <input class="search wide" id="stQ" type="search" maxlength="40" data-i18n-ph="n.stSearch" placeholder="Type a code, name or keyword — e.g. BH, glucose, thyroid" autocomplete="off">
         <div class="list pick" id="stResults"></div>
         <div class="cart" id="cart"></div>
@@ -83,7 +92,7 @@
       </div>
 
       <div class="panel" id="payPanel">
-        <h3 data-i18n="n.pay">3 · Payment</h3>
+        <h2 data-i18n="n.pay">3 · Payment</h2>
         <label class="field"><span data-i18n="n.discount">Discount</span>
           <select id="disc"><option value="0" data-i18n="d.0">None</option><option value="10" data-i18n="d.10">Senior citizen · 10%</option><option value="15" data-i18n="d.15">Company agreement · 15%</option></select></label>
         <div class="totals" id="totals"></div>
@@ -137,11 +146,12 @@
   <section class="view" id="view-sum">
     <div class="kpis" id="kpis"></div>
     <div class="grid-2">
-      <div class="panel"><h3 data-i18n="s.status">Today by status</h3><div class="bars" id="sumStatus"></div></div>
-      <div class="panel"><h3 data-i18n="s.top">Most requested this week</h3><div class="bars" id="sumTop"></div></div>
+      <div class="panel"><h2 data-i18n="s.status">Today by status</h2><div class="bars" id="sumStatus"></div></div>
+      <div class="panel"><h2 data-i18n="s.top">Most requested this week</h2><div class="bars" id="sumTop"></div></div>
     </div>
   </section>
 </main>
+</div>
 
 <!-- Patient drawer -->
 <div class="backdrop" id="backdrop" hidden></div>
@@ -162,7 +172,7 @@
 <div class="modal" id="rcModal" hidden>
   <div class="sheet receipt" role="dialog" aria-modal="true" aria-labelledby="rcTitle">
     <button type="button" class="x no-print" id="rcClose" aria-label="Close">×</button>
-    <div class="rc-head"><span class="logo-mark">V</span><div><b>Vitalis Lab</b><br><small class="muted" data-i18n="rc.addr">Demo clinic · fictional address</small></div></div>
+    <div class="rc-head"><span class="logo-mark" aria-hidden="true"></span><div><b>Vitalis Lab</b><br><small class="muted" data-i18n="rc.addr">Demo clinic · fictional address</small></div></div>
     <h2 id="rcTitle"></h2>
     <dl class="kv" id="rcKv"></dl>
     <table class="data rc-table"><tbody id="rcRows"></tbody></table>
